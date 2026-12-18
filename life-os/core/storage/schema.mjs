@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import { validationError } from './errors.mjs';
 import { isValidDateKey, isValidTimeKey } from './datetime.mjs';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.1';
 export const CURRENT_SCHEMA_VERSION = 4;
 export const GOAL_HORIZONS = Object.freeze(['short', 'long']);
 

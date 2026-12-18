@@ -25,14 +25,19 @@ jobs:
       - name: Prepare scoped package copies
         run: node .github/scripts/prepare-packages.mjs "$RUNNER_TEMP/npm-packages"
 
-      - name: Publish @cloudy-wong/life-os
-        working-directory: ${{ runner.temp }}/npm-packages/life-os
+      - name: Publish changed package versions
         env:
           NODE_AUTH_TOKEN: ${{ github.token }}
-        run: npm publish --access public --ignore-scripts
-
-      - name: Publish @cloudy-wong/life-os-builder
-        working-directory: ${{ runner.temp }}/npm-packages/builder
-        env:
-          NODE_AUTH_TOKEN: ${{ github.token }}
-        run: npm publish --access public --ignore-scripts
+        run: |
+          set -euo pipefail
+          for folder in life-os builder; do
+            pkgdir="$RUNNER_TEMP/npm-packages/$folder"
+            name=$(node -e "process.stdout.write(JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8')).name)" "$pkgdir/package.json")
+            version=$(node -e "process.stdout.write(JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8')).version)" "$pkgdir/package.json")
+            if npm view "${name}@${version}" version --registry=https://npm.pkg.github.com >/dev/null 2>&1; then
+              echo "${name}@${version} already exists; skipped."
+            else
+              echo "Publishing ${name}@${version}"
+              (cd "$pkgdir" && npm publish --access public --ignore-scripts)
+            fi
+          done

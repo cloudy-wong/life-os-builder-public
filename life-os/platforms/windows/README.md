@@ -23,9 +23,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File platforms\windows\install.ps
 | --- | --- | --- |
 | `-InstallDir` | `%LOCALAPPDATA%\Programs\life-os` | 应用安装目录（下面有 `app\` 与 `life-os.cmd`） |
 | `-DataDir` | `%APPDATA%\life-os` | 数据目录；写入启动器的 `LIFE_OS_HOME` |
-| `-AddToPath` | 关闭 | 把 `-InstallDir` 追加到**当前用户** PATH（不修改系统 PATH） |
+| `-NoAddToPath` | 关闭 | 跳过修改 PATH；安装后可直接运行 `<InstallDir>\life-os.cmd` |
 
-安装脚本检查 Node ≥ 20，复制 `bin core features services extensions platforms scripts docs` 与 `package.json` 等文件到 `<InstallDir>\app`，并生成 `<InstallDir>\life-os.cmd`。脚本只做本地可逆操作，不联网、不请求提权。
+安装脚本检查 Node ≥ 20，复制 `bin core features services extensions platforms scripts docs` 与 `package.json` 等文件到 `<InstallDir>\app`，生成 `<InstallDir>\life-os.cmd`，并默认把 `-InstallDir` 追加到**当前用户** PATH（不修改系统 PATH；旧参数 `-AddToPath` 仍可传入，但已不再必要）。脚本只做本地可逆操作，不联网、不请求提权。若终端是在安装前打开的，它不会自动获得新 PATH：请新开一个终端。旧版本安装器漏写 PATH 时，重新运行新版 `install.ps1`（或带 `-AddToPath` 的旧版）即可补齐。
 
 直接从源码树运行（不安装）：
 
@@ -36,7 +36,7 @@ platforms\windows\life-os.cmd    # 或 node bin\life-os.mjs
 ## 运行
 
 ```powershell
-life-os                 # 打开离线 TUI（需在 -AddToPath 后，或直接运行 "<InstallDir>\life-os.cmd"）
+life-os                 # 打开离线 TUI（安装后新开一个终端；也可直接运行 "<InstallDir>\life-os.cmd"）
 life-os doctor          # 环境自检（Node 版本、数据目录、可写性等）
 life-os doctor --json   # 机器可读自检结果
 life-os --version
@@ -66,7 +66,7 @@ life-os --version
 - 需要 Node.js 20+；发布包未捆绑 Node 运行时。
 - 经典 conhost 对部分 Unicode 符号与颜色支持有限；颜色从不作为唯一信息载体，可切换 ASCII 模式或高对比主题/无颜色模式。
 - 单写入者：同一数据目录同时只允许一个 life-os 进程；第二个进程会得到明确锁错误提示（`doctor --fix-lock` 可清理陈旧锁）。
-- 本机运行验证仅覆盖 Windows 10/11 x64；Arch Linux 已随两端构建生成发布归档（`dist/life-os-arch-1.0.0.tar.gz`）并通过归档/哈希/可复现校验，但未在 Arch 宿主运行验证，发布清单中如实标记 `unverified`。Android/Termux 已移出源码与发布范围。
+- 本机运行验证仅覆盖 Windows 10/11 x64；Arch Linux 已随两端构建生成发布归档（`dist/life-os-arch-1.0.1.tar.gz`）并通过归档/哈希/可复现校验，但未在 Arch 宿主运行验证，发布清单中如实标记 `unverified`。Android/Termux 已移出源码与发布范围。
 - 外部 shell/PTY 与后台常驻服务不在范围内；应用是完全离线 TUI。
 
 ## 验证
@@ -90,7 +90,7 @@ node platforms\windows\smoke.mjs
 - **卸载**：
   ```powershell
   Remove-Item -Recurse -Force "$env:LOCALAPPDATA\Programs\life-os"
-  # 若安装时用了 -AddToPath，从用户 PATH 中移除上述目录
+  # 如不再需要，可从用户 PATH 中手动移除上述安装目录（安装器默认添加）
   # 数据不会自动删除；确认不再需要后自行删除：
   # Remove-Item -Recurse -Force "$env:APPDATA\life-os"
   ```

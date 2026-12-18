@@ -1,14 +1,17 @@
 # life-os installer for Windows 10/11 (x64). No administrator rights required.
 # Usage:
-#   powershell -NoProfile -ExecutionPolicy Bypass -File platforms\windows\install.ps1 [-InstallDir <dir>] [-DataDir <dir>] [-AddToPath]
+#   powershell -NoProfile -ExecutionPolicy Bypass -File platforms\windows\install.ps1 [-InstallDir <dir>] [-DataDir <dir>] [-NoAddToPath]
 # Defaults: InstallDir = %LOCALAPPDATA%\Programs\life-os, DataDir = %APPDATA%\life-os
 # The installer copies the application into <InstallDir>\app and generates <InstallDir>\life-os.cmd.
+# It adds <InstallDir> to the current user's PATH by default; pass -NoAddToPath to skip that.
 param(
   [string]$InstallDir = $(if ($env:LOCALAPPDATA) { Join-Path $env:LOCALAPPDATA 'Programs\life-os' } else { Join-Path $env:USERPROFILE '.local\share\life-os' }),
   [string]$DataDir = $(if ($env:APPDATA) { Join-Path $env:APPDATA 'life-os' } else { Join-Path $env:USERPROFILE '.life-os' }),
-  [switch]$AddToPath
+  [switch]$AddToPath, # retained for compatibility; adding to PATH is now the default
+  [switch]$NoAddToPath
 )
 $ErrorActionPreference = 'Stop'
+if ($AddToPath -and $NoAddToPath) { throw 'Use either -AddToPath or -NoAddToPath, not both.' }
 
 $SourceRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 if (-not (Test-Path (Join-Path $SourceRoot 'bin\life-os.mjs'))) {
@@ -60,7 +63,7 @@ try {
   [System.IO.File]::WriteAllText($launcher, $launcherText, [System.Text.Encoding]::ASCII)
 }
 
-if ($AddToPath) {
+if (-not $NoAddToPath) {
   $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
   $entries = @()
   if ($userPath) { $entries = @($userPath.Split(';') | Where-Object { $_ -ne '' }) }
@@ -70,12 +73,20 @@ if ($AddToPath) {
     $newPath = if ($userPath) { $userPath.TrimEnd(';') + ';' + $InstallDir } else { $InstallDir }
     [Environment]::SetEnvironmentVariable('Path', $newPath, 'User')
     Write-Output 'PATH updated for the current user. Open a new terminal so it takes effect.'
+  } else {
+    Write-Output 'The current user PATH already contains the install directory.'
   }
+} else {
+  Write-Output 'User PATH was not changed (-NoAddToPath).'
 }
 
 Write-Output 'Installed life-os'
 Write-Output "  launcher: $launcher"
 Write-Output "  app:      $appDir"
 Write-Output "  data:     $DataDir"
-Write-Output 'Run: open Windows Terminal or PowerShell and start "life-os" (or the launcher path above).'
+if ($NoAddToPath) {
+  Write-Output "Run: `"$launcher`" (or add $InstallDir to PATH and start `"life-os`")."
+} else {
+  Write-Output 'Run: open a new Windows Terminal or PowerShell and start "life-os" (or the launcher path above).'
+}
 Write-Output 'Uninstall: delete the install directory; delete the data directory only if you want to remove your data.'

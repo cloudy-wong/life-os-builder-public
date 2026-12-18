@@ -79,7 +79,6 @@ const builderReadme = [
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
 
-const versions = new Set();
 for (const spec of packages) {
   const source = path.join(ROOT, spec.folder);
   const tracked = execFileSync('git', ['-C', ROOT, 'ls-files', '-z', '--', spec.folder], { encoding: 'utf8' })
@@ -89,7 +88,6 @@ for (const spec of packages) {
 
   const destination = path.join(output, spec.folder);
   const original = JSON.parse(fs.readFileSync(path.join(source, 'package.json'), 'utf8'));
-  versions.add(original.version);
   const scopedName = `@${OWNER}/${original.name}`;
 
   if (spec.kind === 'builder-wrapper') {
@@ -165,5 +163,3 @@ for (const spec of packages) {
   }
   console.log(`${scopedName}@${original.version} → ${destination}（${scopedName === '@cloudy-wong/life-os-builder' ? `${tracked.length} 个内置 builder 文件 + 启动器` : `${tracked.length} 个已跟踪文件`}）`);
 }
-
-if (versions.size !== 1) throw new Error(`两个包的版本不一致：${[...versions].join(', ')}`);

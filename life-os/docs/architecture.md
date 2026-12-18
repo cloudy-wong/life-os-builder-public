@@ -1,6 +1,6 @@
 # 架构说明
 
-life-os 1.0.0 是单一 Node.js 内核的本地优先 TUI 应用：零运行时 npm 依赖，仅用标准库；**交付 Windows 10/11、Arch Linux 两端纯终端 TUI 发布包**，两端共用同一份内核，只在平台入口/数据目录/安装包装上适配。Windows 已在本机真实验证；Arch Linux 已构建归档并写入发布清单，但尚未在对应宿主运行验证（`unverified`）。Android/Termux 与 Web 版本已移除。
+life-os 1.0.1 是单一 Node.js 内核的本地优先 TUI 应用：零运行时 npm 依赖，仅用标准库；**交付 Windows 10/11、Arch Linux 两端纯终端 TUI 发布包**，两端共用同一份内核，只在平台入口/数据目录/安装包装上适配。Windows 已在本机真实验证；Arch Linux 已构建归档并写入发布清单，但尚未在对应宿主运行验证（`unverified`）。Android/Termux 与 Web 版本已移除。
 
 ## 1. 分层
 

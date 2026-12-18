@@ -5,7 +5,7 @@
 # Runtime does not require root: the installed /usr/bin/life-os wrapper runs as the invoking user.
 # For AUR publishing, replace the SKIP checksum with the archive's real sha256 (updpkgsums).
 pkgname=life-os
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Local-first personal life operating system with an offline terminal interface"
 arch=('any')

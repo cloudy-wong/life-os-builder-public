@@ -2,6 +2,16 @@
 
 格式遵循 Keep a Changelog 的惯例；版本遵循语义化版本。
 
+## [1.0.1] — 2026-12-18
+
+修复首次发布后实测发现的 Windows 安装与冒烟测试问题；应用功能、数据格式与两平台范围不变。
+
+### 修复
+
+- **Windows 安装器默认写入用户 PATH**：`platforms/windows/install.ps1` 安装到当前用户目录后，默认把 `<InstallDir>` 追加到当前用户的 `Path`（不修改系统 PATH、不请求管理员），并提示打开新终端后运行 `life-os`。`-NoAddToPath` 可显式跳过这项修改；旧的 `-AddToPath` 仍可传入以兼容已有脚本，但不再需要。
+- **安装冒烟不污染真实 PATH**：`platforms/windows/smoke.mjs` 调用安装器时显式传入 `-NoAddToPath`，临时安装仍被完整验证，但不修改运行者的用户 PATH。
+- **冒烟断言与现行界面一致**：`scripts/tui-smoke.mjs`、`platforms/shared/tui-driver.mjs` 与 Windows/Arch Linux 冒烟不再等待旧版文案（如 `共 0 项`、`筛选:`、`模式:`），改为识别当前界面真实的页头、`进行中 N` 计数、`本周期 0 个计划`、`共 0 篇` 等文本。应用行为与断言意图不变。
+
 ## [1.0.0] — 2026-12-18
 
 首个生产级版本。单 Node.js 内核（≥20，零运行时 npm 依赖），**纯终端 TUI**。只交付 Windows 10/11 与 Arch Linux 两端发布产物；Windows 已在本机真实验证，Arch Linux 产物已构建但尚未在对应宿主运行验证。源码与发布范围均只保留这两个平台，Android/Termux 与 Web 版本已移除。

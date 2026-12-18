@@ -62,7 +62,7 @@ const changelogTop = (read('CHANGELOG.md').match(/^## \[([^\]]+)\]/m) || [])[1];
 if (!appVersion) fail('core/app.mjs 缺少 APP_VERSION');
 if (pkg && appVersion && pkg.version !== appVersion) fail(`版本不一致：package.json=${pkg.version}，core/app.mjs APP_VERSION=${appVersion}`);
 if (pkg && pkg.version !== changelogTop) fail(`版本不一致：package.json=${pkg.version}，CHANGELOG 顶部=${changelogTop}`);
-if (!/^## \[Unreleased\]/m.test(read('CHANGELOG.md')) && changelogTop) warnings.push('CHANGELOG 顶部不是 Unreleased（发布时允许）');
+// 发布版本的 CHANGELOG 顶部必须直接是当前版本（已在上面核对），这是正常状态，不应提示警告。
 
 // 5) 禁用模式（仅应用代码；测试/脚本/扩展示例允许测试性字符串）
 const APP_PREFIXES = ['core/', 'services/', 'features/', 'bin/', 'extensions/example-hello/'];
