@@ -4,8 +4,8 @@
 
 <br>
 
-<a href="#-下载与安装"><img src="https://img.shields.io/badge/%E2%AC%87%20Windows-10%2F11-2ea44f?style=for-the-badge&logo=windows11&logoColor=white" alt="下载 Windows 版"></a>
-<a href="#-下载与安装"><img src="https://img.shields.io/badge/%E2%AC%87%20Arch%20Linux-x86__64-1793d1?style=for-the-badge&logo=archlinux&logoColor=white" alt="下载 Arch Linux 版"></a>
+<a href="#-下载与安装"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Windows%2010%2F11-2ea44f?style=for-the-badge&logo=windows11&logoColor=white" alt="下载 Windows 版"></a>
+<a href="#-下载与安装"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Arch%20Linux%20x86__64-1793d1?style=for-the-badge&logo=archlinux&logoColor=white" alt="下载 Arch Linux 版"></a>
 
 [![GitHub Release](https://img.shields.io/github/v/release/cloudy-wong/life-os-builder-public?display_name=tag&sort=semver&style=flat-square&logo=github)](https://github.com/cloudy-wong/life-os-builder-public/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)

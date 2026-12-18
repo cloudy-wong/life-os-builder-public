@@ -10,7 +10,7 @@
 
 <br>
 
-<a href="https://github.com/cloudy-wong/life-os-builder-public/releases/download/v1.0.0/life-os-builder-1.0.0.zip"><img src="https://img.shields.io/badge/%E2%AC%87%20%E4%B8%8B%E8%BD%BD-life--os--builder--1.0.0.zip-6d28d9?style=for-the-badge&logo=github&logoColor=white" alt="下载 life-os-builder 1.0.0"></a>
+<a href="https://github.com/cloudy-wong/life-os-builder-public/releases/download/v1.0.0/life-os-builder-1.0.0.zip"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-life--os--builder--1.0.0.zip-6d28d9?style=for-the-badge&logo=github&logoColor=white" alt="下载 life-os-builder 1.0.0"></a>
 <a href="#-快速开始"><img src="https://img.shields.io/badge/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B-3%20%E8%A1%8C%E5%91%BD%E4%BB%A4-0ea5e9?style=for-the-badge&logo=gnubash&logoColor=white" alt="快速开始"></a>
 
 [![Version](https://img.shields.io/badge/version-1.0.0-111827?style=flat-square)](VERSION)
