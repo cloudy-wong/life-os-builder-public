@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
+  <title id="title">life-os — 把生活收进一个终端窗口</title>
+  <desc id="desc">深绿色渐变横幅。左侧是终端窗口示意，右侧写着 life-os，以及任务、习惯、计划、笔记、项目、文件，并标注 Windows 10/11、Arch Linux 和本地优先。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#061917"/>
+      <stop offset="0.55" stop-color="#0a2723"/>
+      <stop offset="1" stop-color="#123d36"/>
+    </linearGradient>
+    <linearGradient id="titleFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#b8f5e5"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#102f2b"/>
+      <stop offset="1" stop-color="#0a201e"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+    <clipPath id="frame">
+      <rect width="1200" height="330" rx="24"/>
+    </clipPath>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#9ff3e0" opacity="0.10"/>
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#frame)" font-family="'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif">
+    <rect width="1200" height="330" fill="url(#bg)"/>
+    <rect width="1200" height="330" fill="url(#dots)" opacity="0.5"/>
+    <circle cx="1090" cy="20" r="270" fill="url(#glowA)"/>
+    <circle cx="500" cy="360" r="260" fill="url(#glowB)"/>
+    <circle cx="1090" cy="60" r="168" fill="none" stroke="#5eead4" stroke-opacity="0.10" stroke-width="1.5"/>
+    <circle cx="1090" cy="60" r="214" fill="none" stroke="#5eead4" stroke-opacity="0.06" stroke-width="1.5"/>
+
+    <!-- terminal window illustration -->
+    <g filter="url(#shadow)">
+      <rect x="58" y="48" width="520" height="234" rx="20" fill="url(#win)" stroke="#3a756b" stroke-opacity="0.55" stroke-width="1.5"/>
+    </g>
+    <path d="M78 48h480a20 20 0 0 1 20 20v20H58V68a20 20 0 0 1 20-20z" fill="#113a34"/>
+    <circle cx="86" cy="68" r="6" fill="#ff7b72"/>
+    <circle cx="108" cy="68" r="6" fill="#ffd166"/>
+    <circle cx="130" cy="68" r="6" fill="#5ee2a0"/>
+    <text x="320" y="74" text-anchor="middle" fill="#8fbdb4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, monospace" font-size="15">life-os — 终端</text>
+    <line x1="58" y1="90" x2="578" y2="90" stroke="#2b5d55" stroke-opacity="0.7"/>
+    <text x="86" y="130" fill="#7eead5" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, monospace" font-size="20" font-weight="700">$ life-os</text>
+    <rect x="197" y="112" width="10" height="22" rx="2" fill="#7eead5" opacity="0.85"/>
+    <text x="86" y="170" fill="#e9fbf7" font-size="20" font-weight="600">今日 · 把重要的事先做好</text>
+    <rect x="86" y="190" width="34" height="28" rx="8" fill="#173f39"/>
+    <text x="103" y="211" text-anchor="middle" fill="#5eead4" font-size="18" font-weight="700">✓</text>
+    <text x="132" y="211" fill="#c9efe7" font-size="18">晨间计划</text>
+    <rect x="270" y="190" width="34" height="28" rx="8" fill="#173f39"/>
+    <text x="287" y="211" text-anchor="middle" fill="#5eead4" font-size="18" font-weight="700">✓</text>
+    <text x="316" y="211" fill="#c9efe7" font-size="18">喝够水</text>
+    <rect x="86" y="232" width="34" height="28" rx="8" fill="#0c2825" stroke="#2f6a60"/>
+    <text x="132" y="253" fill="#a7d9cf" font-size="18">读完一章</text>
+    <rect x="270" y="232" width="34" height="28" rx="8" fill="#0c2825" stroke="#2f6a60"/>
+    <text x="316" y="253" fill="#a7d9cf" font-size="18">整理笔记</text>
+    <circle cx="532" cy="186" r="26" fill="none" stroke="#1c4d45" stroke-width="6"/>
+    <circle cx="532" cy="186" r="26" fill="none" stroke="url(#accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="109 164" transform="rotate(-90 532 186)"/>
+    <text x="532" y="191" text-anchor="middle" fill="#d8fbf4" font-family="'Cascadia Code', Consolas, monospace" font-size="13" font-weight="700">67%</text>
+
+    <!-- title block -->
+    <text x="638" y="82" fill="#5eead4" font-size="14" font-weight="700" letter-spacing="2.6">LOCAL-FIRST · TERMINAL · LIFE MANAGEMENT</text>
+    <text x="634" y="164" fill="url(#titleFill)" font-size="82" font-weight="800" letter-spacing="-2">life-os</text>
+    <text x="638" y="214" fill="#f2fefb" font-size="30" font-weight="700">把生活收进一个终端窗口</text>
+    <text x="640" y="250" fill="#a8d5cc" font-size="18" letter-spacing="0.5">任务 · 习惯 · 计划 · 笔记 · 项目 · 文件</text>
+
+    <!-- pills -->
+    <g font-size="15" font-weight="600">
+      <rect x="638" y="274" width="148" height="36" rx="18" fill="#12443c" stroke="#2c766a"/>
+      <circle cx="660" cy="292" r="3.5" fill="#5eead4"/>
+      <text x="672" y="297" fill="#d6faf2">Windows 10/11</text>
+
+      <rect x="796" y="274" width="124" height="36" rx="18" fill="#12443c" stroke="#2c766a"/>
+      <circle cx="818" cy="292" r="3.5" fill="#fbbf24"/>
+      <text x="830" y="297" fill="#d6faf2">Arch Linux</text>
+
+      <rect x="930" y="274" width="188" height="36" rx="18" fill="#12443c" stroke="#2c766a"/>
+      <circle cx="952" cy="292" r="3.5" fill="#5eead4"/>
+      <text x="964" y="297" fill="#d6faf2">本地优先 · 零遥测</text>
+    </g>
+
+    <!-- small accents -->
+    <path d="M610 48l2.8 8.2L621 59l-8.2 2.8L610 70l-2.8-8.2L599 59l8.2-2.8z" fill="#fbbf24" opacity="0.9"/>
+    <circle cx="1155" cy="290" r="4" fill="#5eead4" opacity="0.65"/>
+    <circle cx="1072" cy="42" r="3" fill="#fbbf24" opacity="0.8"/>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="328.5" rx="23.25" fill="none" stroke="#6ee7d0" stroke-opacity="0.16" stroke-width="1.5"/>
+</svg>

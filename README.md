@@ -1,39 +1,107 @@
-# life-os
+<div align="center">
 
-[![GitHub Release](https://img.shields.io/github/v/release/cloudy-wong/life-os-builder-public?display_name=tag&sort=semver)](https://github.com/cloudy-wong/life-os-builder-public/releases/tag/v1.0.0)
-[![License: MIT](https://img.shields.io/github/license/cloudy-wong/life-os-builder-public)](LICENSE)
-![Node.js ≥ 20](https://img.shields.io/badge/Node.js-%E2%89%A520-339933)
-![Platforms: Windows 10/11 | Arch Linux](https://img.shields.io/badge/platform-Windows%2010%2F11%20%7C%20Arch%20Linux-4D4D4D)
+<img src="assets/readme-hero.svg" alt="life-os —— 把生活收进一个终端窗口" width="100%">
 
-一个跑在终端里的本地生活管理系统。任务、习惯、计划、笔记、项目和文件都能在同一个窗口里离线处理；数据保存在自己的电脑上，不需要账号，也没有云同步或遥测。
+<br>
 
-支持 **Windows 10/11** 和 **Arch Linux**，只需要 **Node.js 20 或更高版本**，没有第三方 npm 依赖。
+<a href="#-下载与安装"><img src="https://img.shields.io/badge/%E2%AC%87%20Windows-10%2F11-2ea44f?style=for-the-badge&logo=windows11&logoColor=white" alt="下载 Windows 版"></a>
+<a href="#-下载与安装"><img src="https://img.shields.io/badge/%E2%AC%87%20Arch%20Linux-x86__64-1793d1?style=for-the-badge&logo=archlinux&logoColor=white" alt="下载 Arch Linux 版"></a>
 
-这个仓库还包含 [life-os-builder](builder/README.md)：一套让 DSH 按阶段重新生成 life-os 的工具。
+[![GitHub Release](https://img.shields.io/github/v/release/cloudy-wong/life-os-builder-public?display_name=tag&sort=semver&style=flat-square&logo=github)](https://github.com/cloudy-wong/life-os-builder-public/releases/tag/v1.0.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
+![Node.js ≥ 20](https://img.shields.io/badge/Node.js-%E2%89%A520-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Zero Dependencies](https://img.shields.io/badge/dependencies-0-0ea5e9?style=flat-square)
+![Local First](https://img.shields.io/badge/local--first-offline-8b5cf6?style=flat-square)
 
-## 安装
+**一个终端窗口，管好每天的事。**
 
-### 下载安装包
+<sub>任务 · 习惯 · 计划 · 笔记 · 项目 · 文件 —— 全部在本地，离线可用，打开即用。</sub>
 
-最新版本是 [v1.0.0](https://github.com/cloudy-wong/life-os-builder-public/releases/tag/v1.0.0)：
+</div>
 
-| 系统 | 下载 | 说明 |
+---
+
+## 👋 这是什么？
+
+**life-os** 是一个跑在终端里的个人生活管理系统。它把每天最常用的事情放在同一个界面里，不必在浏览器标签页、笔记软件和待办应用之间来回切换。
+
+你只需要一个终端和 **Node.js 20 或更高的版本**，不需要安装其他依赖，也不需要注册账号。所有内容保存在自己的电脑里，**没有云同步、没有遥测、不联网也能用**。
+
+| | |
+|---|---|
+| 🗓️ **安排每一天** | 今日概览、任务与子任务、截止日期和优先级、习惯打卡、日／周／月计划、目标与里程碑、闹钟 |
+| 📚 **记下重要的事** | 普通笔记与日记、Markdown 编辑与阅读、标签和置顶、全文搜索、命令面板 |
+| 🗂️ **整理自己的文件** | 工作区文件新建、移动、重命名、预览和回收站；代码项目的只读浏览、大纲与文本搜索 |
+| 🛟 **照顾数据安全** | 快照与追加日志（WAL）、单实例锁、数据迁移、备份与恢复、JSON 导入导出、Markdown 导出 |
+| 🎨 **按自己的习惯使用** | 11 个主视图、5 套主题、Unicode／ASCII 符号切换、首次引导、可开关的扩展示例 |
+
+<p align="center"><sub>常用快捷键：<code>1</code>–<code>9</code>、<code>0</code> 切换视图 · <code>Ctrl-P</code> 命令面板 · <code>Ctrl-F</code> 全局搜索 · <code>Ctrl-T</code> 换主题 · <code>F1</code> 查看帮助 · <code>Ctrl-Q</code> 退出</sub></p>
+
+## 🖼️ 实际运行截图
+
+下面四张图都是应用在 **Windows 上真实运行**时的 80×24 终端画面，不是设计稿；演示数据仅用于展示，不会随应用安装到你的电脑里。
+
+<img src="assets/screenshots/home.png" alt="life-os 今日概览界面" width="100%">
+
+<p align="center"><sub>🏠 <b>今日概览</b> —— 今天要做什么、完成了多少，一眼看清</sub></p>
+
+<img src="assets/screenshots/tasks.png" alt="life-os 任务界面" width="100%">
+
+<p align="center"><sub>✅ <b>任务</b> —— 优先级、截止日期、标签和计划日期排在一起，底部始终提示当前可用的操作</sub></p>
+
+<details>
+<summary><b>展开更多截图：习惯打卡、笔记</b></summary>
+
+<br>
+
+<table>
+<tr>
+<td width="50%"><img src="assets/screenshots/habits.png" alt="life-os 习惯界面" width="100%"></td>
+<td width="50%"><img src="assets/screenshots/notes.png" alt="life-os 笔记界面" width="100%"></td>
+</tr>
+<tr>
+<td align="center"><sub>🔁 <b>习惯</b> —— 今日打卡、跳过与撤销</sub></td>
+<td align="center"><sub>📝 <b>笔记</b> —— 笔记、日记、随手记与标签筛选</sub></td>
+</tr>
+</table>
+
+</details>
+
+## 🚀 下载与安装
+
+**当前版本：[v1.0.0](https://github.com/cloudy-wong/life-os-builder-public/releases/tag/v1.0.0)** · 支持 **Windows 10/11 x64** 与 **Arch Linux x86_64**
+
+| 系统 | 下载 | 包内包含 |
 |---|---|---|
-| Windows 10/11 | [`life-os-windows-1.0.0.zip`](https://github.com/cloudy-wong/life-os-builder-public/releases/download/v1.0.0/life-os-windows-1.0.0.zip) | 应用、启动器和用户级安装脚本 |
-| Arch Linux | [`life-os-arch-1.0.0.tar.gz`](https://github.com/cloudy-wong/life-os-builder-public/releases/download/v1.0.0/life-os-arch-1.0.0.tar.gz) | 应用、`install.sh` 和 `PKGBUILD` |
+| 🪟 Windows 10/11 | [`life-os-windows-1.0.0.zip`](https://github.com/cloudy-wong/life-os-builder-public/releases/download/v1.0.0/life-os-windows-1.0.0.zip) | 应用源码、启动器、用户级安装脚本 |
+| 🐧 Arch Linux | [`life-os-arch-1.0.0.tar.gz`](https://github.com/cloudy-wong/life-os-builder-public/releases/download/v1.0.0/life-os-arch-1.0.0.tar.gz) | 应用源码、`install.sh`、`PKGBUILD` |
 
-安装前请确认 `node --version` 不低于 20。
+> [!IMPORTANT]
+> 两个平台都必须先安装 **Node.js ≥ 20**（`node --version` 可查看版本）。应用本身没有第三方 npm 依赖。
+>
+> Arch Linux 包已经成功构建，归档内容、Unix 权限和 SHA-256 均通过校验；但它**尚未在真实的 Arch 系统上安装运行过**，所以发布清单里仍标为 `unverified`。详见下方[测试情况](#-测试情况)。
 
-**Windows：** 在 PowerShell 中解压并运行安装脚本。它会装到当前用户目录，不需要管理员权限：
+### 🪟 Windows 10 / 11
+
+在 PowerShell 中进入压缩包所在目录，解压并运行安装脚本。安装到当前用户目录，不需要管理员权限：
 
 ```powershell
 Expand-Archive .\life-os-windows-1.0.0.zip -DestinationPath .
 powershell -NoProfile -ExecutionPolicy Bypass -File .\life-os-1.0.0\platforms\windows\install.ps1
 ```
 
-安装后的启动器位于 `%LOCALAPPDATA%\Programs\life-os\life-os.cmd`。也可以不安装，直接运行解压目录里的 `platforms\windows\life-os.cmd`。脚本支持 `-InstallDir`、`-DataDir` 和 `-AddToPath`，详见 [Windows 说明](life-os/platforms/windows/README.md)。
+装好后运行 `life-os`；启动器位于 `%LOCALAPPDATA%\Programs\life-os\life-os.cmd`。也可以不安装，直接运行解压目录里的 `platforms\windows\life-os.cmd`。
 
-**Arch Linux：** 从发布页同时下载 `SHA256SUMS.txt`，校验后解包并运行安装脚本：
+<details>
+<summary>安装脚本的更多选项</summary>
+
+脚本支持 `-InstallDir`、`-DataDir` 和 `-AddToPath`；默认数据目录是 `%APPDATA%\life-os`。详见 [Windows 使用说明](life-os/platforms/windows/README.md)。
+
+</details>
+
+### 🐧 Arch Linux
+
+从发布页同时下载 `SHA256SUMS.txt`，校验压缩包后解包并运行安装脚本：
 
 ```bash
 sha256sum -c SHA256SUMS.txt --ignore-missing
@@ -41,89 +109,94 @@ tar -xzf life-os-arch-1.0.0.tar.gz
 sh life-os-1.0.0/platforms/arch/install.sh
 ```
 
-脚本会在 `~/.local/bin/life-os` 生成启动器；如果该目录不在你的 `PATH` 中，需要自行加入。包内也有 `platforms/arch/PKGBUILD`，但当前版本没有在真实 Arch 系统上执行过 `makepkg`，详见 [Arch Linux 说明](life-os/platforms/arch/README.md)。
+安装脚本会在 `~/.local/bin/life-os` 生成启动器；如果这个目录不在 `PATH` 中，需要自行加入。包内也带有 `platforms/arch/PKGBUILD`，但当前版本没有在真实 Arch 上执行过 `makepkg`，详见 [Arch Linux 使用说明](life-os/platforms/arch/README.md)。
 
-### 从源码运行
+### ⌨️ 直接从源码运行
 
-克隆后不需要安装依赖：
+不需要 `npm install`，克隆后即可启动：
 
 ```bash
 git clone https://github.com/cloudy-wong/life-os-builder-public.git
 cd life-os-builder-public/life-os
-node bin/life-os.mjs doctor
-node bin/life-os.mjs
+node bin/life-os.mjs doctor    # 先做一次环境自检
+node bin/life-os.mjs           # 打开应用
 ```
 
-启动后按 `F1` 查看帮助，`Ctrl-Q` 退出。开发和测试命令见 [life-os 的 README](life-os/README.md)。
+数据默认保存在以下位置，也可以用环境变量 `LIFE_OS_HOME` 指定别处：
 
-## 能做什么
+- **Windows：** `%APPDATA%\life-os`
+- **Arch Linux：** `${XDG_DATA_HOME:-~/.local/share}/life-os`
 
-- **安排每一天：** 今日概览、任务与子任务、习惯打卡、日/周/月计划、目标进度、项目与里程碑、一次性或重复的终端闹钟。
-- **记录和查找：** 普通笔记与日记、Markdown 编辑和阅读、标签与置顶、全局搜索、命令面板。
-- **管理自己的文件：** 可配置的工作区目录，新建、移动、重命名、浏览器式预览、删除到回收站，以及对代码项目的只读浏览、大纲和文本搜索。
-- **不怕数据丢失：** 快照加上追加日志（WAL）、单实例锁、数据库结构迁移、备份与恢复、JSON 导入导出、Markdown 导出和损坏恢复。
-- **按自己的习惯使用：** 11 个主视图、5 套主题、Unicode/ASCII 符号切换、可开关的扩展示例、首次引导。
+备份、恢复和迁移方法见 [备份与恢复](life-os/docs/backup-restore.md)；开发和测试命令见 [life-os 的完整说明](life-os/README.md)。
 
-常用快捷键：`1`–`9`、`0` 切换视图，`Ctrl-P` 打开命令面板，`Ctrl-F` 全局搜索，`Ctrl-T` 切换主题。完整列表见 [快捷键说明](life-os/docs/shortcuts.md)。
-
-数据默认保存在：
-
-- Windows：`%APPDATA%\life-os`
-- Arch Linux：`${XDG_DATA_HOME:-~/.local/share}/life-os`
-
-两种系统都可以用 `LIFE_OS_HOME` 指定其他位置。备份、恢复和迁移方法见 [备份与恢复](life-os/docs/backup-restore.md)。
-
-## 仓库结构
+## 🧰 这个仓库里有什么？
 
 ```text
-.
-├── life-os/       可以直接运行的应用
-│   ├── bin/       命令行入口
-│   ├── core/      存储引擎和终端界面内核
-│   ├── features/  任务、习惯、计划、笔记等功能
-│   ├── services/  业务服务
-│   ├── platforms/ windows/、arch/ 和共享终端驱动
-│   ├── docs/      使用、开发、平台和质量文档
-│   ├── scripts/   测试、检查与打包脚本
-│   └── test/      自动测试
-└── builder/       用来在 DSH 中从零生成 life-os 的工具
+life-os-builder-public/
+├── life-os/          # 可以直接运行的成品应用（Windows + Arch Linux）
+│   ├── bin/          # 命令行入口
+│   ├── core/         # 存储引擎与终端界面内核
+│   ├── features/     # 任务、习惯、计划、笔记等功能
+│   ├── services/     # 业务服务
+│   ├── platforms/    # windows/、arch/ 与共享终端驱动
+│   ├── scripts/      # 测试、检查与打包脚本
+│   ├── docs/         # 使用、开发、平台与质量文档
+│   └── test/         # 自动测试
+├── builder/          # 在 DSH 里从零生成 life-os 的分阶段编排器
+├── assets/           # README 使用的横幅与实跑截图
+└── LICENSE
 ```
 
-`life-os/` 和 `builder/` 可以各自独立使用。`life-os/` 是已经生成好并整理过的应用；`builder/` 不包含它的代码。
+- **`life-os/` 是已经做好的应用**，包含完整源码、测试和文档，可以单独使用。
+- **`builder/` 是生成应用的编排器**，自身不包含 life-os 的应用代码，也不调用模型或保存 API 密钥；它提供阶段流程、检查脚本和交接规范，由 DSH 来执行。
 
-## life-os-builder
+### 🤖 想自己生成一遍？认识一下 life-os-builder
 
-`builder/` 是一套交给 DSH 使用的项目生成流程。它把开发拆成架构、核心、功能、平台、质量、独立验证和打包等阶段；每个阶段说明了要读什么、要做成什么、用什么命令检查。检查不通过就不能进入下一阶段，失败时可以按修复指引继续。
+[`builder/`](builder/README.md) 把一次长周期的开发拆成九个阶段：**架构 → 核心 → 功能 A/B/C → 平台 → 质量 → 独立验证 → 打包**。每个阶段都有明确的输入、要做的事和检查命令；检查不过就不会进入下一阶段。所有进度写在磁盘上，换一个会话也能接着做，最后由独立的 DSH 会话或 subagent 验证，而不是让写代码的一方给自己打分。
 
-把 [`life-os-builder-1.0.0.zip`](https://github.com/cloudy-wong/life-os-builder-public/releases/download/v1.0.0/life-os-builder-1.0.0.zip) 解压到空目录，进入该目录后先检查环境：
+下载 [`life-os-builder-1.0.0.zip`](https://github.com/cloudy-wong/life-os-builder-public/releases/download/v1.0.0/life-os-builder-1.0.0.zip) 解压后即可开始：
 
 ```bash
 node checks/lifeos.mjs doctor
+node checks/lifeos.mjs init --run life-os-run
+node checks/lifeos.mjs next --run life-os-run
 ```
 
-然后在 DSH 中把该目录设为工作目录，输入：
+然后，在 DSH 里把解压目录设为工作目录，告诉它：
 
 > 执行 life-os-builder，生成完整生产级 life-os
 
-进度和每一步的结果都保存在运行目录里，可以中断后让新会话接着做，也可以由另一个会话独立检查。`builder/` 自带交付检查、26 项自测和 8 步安装/卸载验收，当前版本全部通过。完整用法见 [builder 的 README](builder/README.md)。
+命令行选项、阶段说明、恢复方法和已知限制都在 **[builder 的完整文档](builder/README.md)**。
 
-## 测试情况
+## ✅ 测试情况
 
-目前完整测试是在 **Windows 10 Pro x64、Node.js v24.19.0** 上跑的：
+下面是在 **Windows 10 Pro x64、Node.js v24.19.0** 上的实测结果。其他终端和 Linux 发行版可能表现不同。
 
-- 自动测试：27 个测试文件、165 项全部通过；核心代码行覆盖率 90.24%，整体 85.31%。
-- 静态检查：代码检查、文档链接与命令示例检查、密钥和遥测扫描均通过。
-- 终端交互：TUI 冒烟测试 12/12 通过；Windows 上对源码和发布 ZIP 的解压副本分别做了真实终端测试，都是 17/17 通过，覆盖安装、重启后数据仍在、连续调整窗口大小、最大化/还原和退出。
-- Arch Linux：安装包已成功构建，归档内容、Unix 权限和校验和都检查通过；**还没有在真实的 Arch 系统上安装和运行过**，所以 `release-manifest.json` 里它仍标记为 `unverified`。在真实 Arch 上运行 `node platforms/arch/smoke.mjs` 才能补上这一项。
+| 检查项 | 结果 | 说明 |
+|---|---|---|
+| 自动测试 | ✅ **165 / 165 通过** | 27 个测试文件全部通过 |
+| 代码覆盖率 | ✅ 达标 | 核心代码行覆盖率 **90.24%**，全部被测源码 **85.31%** |
+| 静态检查 | ✅ 通过 | 代码、文档链接与命令示例、密钥与遥测扫描 |
+| 终端交互冒烟测试 | ✅ **12 / 12 通过** | 真实子进程、80×24 终端、数字键导航、表单输入、主题、退出与重启持久化，2400 次尺寸变化 |
+| Windows 真实窗口测试 | ✅ **17 / 17 通过** | 对源码与发布 ZIP 的解压副本分别测试：安装、重启后数据保留、连续缩放、最大化／还原、退出 |
+| Arch Linux 归档 | ✅ 构建与静态校验通过 | 归档内容、Unix 权限、SHA-256 检查通过；**尚未在真实 Arch 系统上安装和运行**（`unverified`） |
+| life-os-builder 维护检查 | ✅ 通过 | 交付完整性检查通过；26 项自测、8 步安装／卸载验收全部通过 |
 
-这些结果只代表上述测试环境，不能保证在所有终端或其他 Linux 发行版上表现完全一致。完整数据、测试方法和已知问题见 [质量说明](life-os/docs/quality.md) 和 [平台说明](life-os/docs/platforms.md)。
+> [!NOTE]
+> 完整数据、测试方法和已知问题见 [质量说明](life-os/docs/quality.md) 与 [平台说明](life-os/docs/platforms.md)。Arch Linux 的真实安装与运行验证仍待补上；在真实 Arch 上运行 `node platforms/arch/smoke.mjs` 可以补充这一项。
 
-## 关于这个仓库
+## 🧭 关于这个仓库
 
-`life-os/` 最初由这里的 `builder/` 在一次实际运行中生成，后来移除了 Android/Termux 和 Web 部分，只保留 Windows 与 Arch Linux，并重新完成了测试和打包。更早的运行记录、生成日志和个人数据没有收录在这里。`builder/` 不包含 life-os 的应用代码，也不会自己调用模型或使用 API 密钥。
+`life-os/` 最初由这里的 `builder/` 在一次真实执行中生成，后来移除了 Android/Termux 和 Web 部分，只保留 **Windows 与 Arch Linux**，并重新完成测试、文档和打包。更早的运行记录、生成日志和个人数据没有收录在这里。
 
-仓库只保存源码和文档，安装包、覆盖率报告、运行日志和测试输出都不在版本控制中。需要安装包时请从 [Releases](https://github.com/cloudy-wong/life-os-builder-public/releases/tag/v1.0.0) 下载，校验文件和每个文件的哈希也随该版本提供。
+仓库只保存源码、文档和 README 用到的图片；安装包、覆盖率报告、运行日志和测试输出不进入版本控制。需要安装包时请到 [Releases](https://github.com/cloudy-wong/life-os-builder-public/releases/tag/v1.0.0) 下载，校验文件与各产物的 SHA-256 也随该版本提供。
 
-## 许可证
+## 📄 许可证
 
-MIT，见 [LICENSE](LICENSE) 及各子项目的许可证文件。
+[MIT](LICENSE) · 各子项目另有许可证文件的，以对应文件为准。
+
+<div align="center">
+
+<sub>如果 life-os 对你有帮助，欢迎点一个 ⭐，或者在 Issues 里告诉我们你的使用体验。</sub>
+
+</div>
