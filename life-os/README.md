@@ -2,9 +2,9 @@
 
 本地优先的个人生活与工作管理系统：**纯终端 TUI**，一份 Node.js 内核同时支持 **Windows 10/11 与 Arch Linux**。所有数据保存在本机，无云依赖、无遥测、无运行时 npm 依赖（仅需 Node.js ≥ 20 标准库）。仓库中只保留这两个平台的入口与源码；Android/Termux 与已移除的 Web 版本均不再提供。
 
-> **源码范围**：本目录是 life-os 1.0.1 的实际应用源码（`bin/`、`core/`、`services/`、`features/`、`extensions/`、`platforms/`、`test/` 等），来自 life-os-builder 运行工作区，并已整理为 Windows + Arch Linux 两平台；`dist/`、`coverage/`、`test-results/`、`artifacts/` 是可由脚本重建的产物，不纳入源码版本控制。
+> **源码范围**：本目录是 life-os 1.0.2 的实际应用源码（`bin/`、`core/`、`services/`、`features/`、`extensions/`、`platforms/`、`test/` 等），来自 life-os-builder 运行工作区，并已整理为 Windows + Arch Linux 两平台；`dist/`、`coverage/`、`test-results/`、`artifacts/` 是可由脚本重建的产物，不纳入源码版本控制。
 >
-> **平台交付与验证状态**：`scripts/build-release.mjs` 只构建两个归档：`dist/life-os-windows-1.0.1.zip`、`dist/life-os-arch-1.0.1.tar.gz`，同时生成 `dist/SHA256SUMS.txt` 与 `artifacts/release-manifest.json`，支持 `--verify` 逐字节复算。**Windows 产物已在本机真实安装/运行验证**（`platform_windows: passed`）；**Arch Linux 归档已构建并通过完整性、权限、哈希与可复现校验，但尚未在 Arch 宿主运行验证**（`platform_arch: unverified`），详见 [docs/platforms.md](docs/platforms.md)。
+> **平台交付与验证状态**：`scripts/build-release.mjs` 只构建两个归档：`dist/life-os-windows-1.0.2.zip`、`dist/life-os-arch-1.0.2.tar.gz`，同时生成 `dist/SHA256SUMS.txt` 与 `artifacts/release-manifest.json`，支持 `--verify` 逐字节复算。**Windows 产物已在本机真实安装/运行验证**（`platform_windows: passed`）；**Arch Linux 归档已构建并通过完整性、权限、哈希与可复现校验，但尚未在 Arch 宿主运行验证**（`platform_arch: unverified`），详见 [docs/platforms.md](docs/platforms.md)。
 
 ```
 任务 · 习惯 · 计划与目标 · 今日待办 · 笔记/日记 · 项目 · 文件 · 代码阅读 · 闹钟 · 全局搜索 · 回收站 · 备份
@@ -40,15 +40,15 @@
 # 在 life-os 源码根目录（本仓库的 life-os/）
 node bin/life-os.mjs            # 启动 TUI（需要交互式终端）
 node bin/life-os.mjs doctor     # 检查数据目录、schema、revision、可写性
-node bin/life-os.mjs version    # 1.0.1
+node bin/life-os.mjs version    # 1.0.2
 ```
 
 首次启动会显示入门引导（自动化/管道驱动时不会自动弹出）。按 `F1` 随时查看帮助，`Ctrl-P` 打开命令面板，`Tab` / `Shift-Tab` 切换视图，`Ctrl-Q` 退出。
 
 各平台安装方式：
 
-- **Windows 10/11**：下载 GitHub Release 中的 `life-os-windows-1.0.1.zip`，解压后运行 `platforms\windows\install.ps1`（用户级安装，无需管理员）；或在本目录执行 `powershell -ExecutionPolicy Bypass -File platforms\windows\install.ps1`。详见 [Windows README](platforms/windows/README.md)。
-- **Arch Linux**：下载 GitHub Release 中的 `life-os-arch-1.0.1.tar.gz`，校验后解包并运行 `sh life-os-1.0.1/platforms/arch/install.sh`；也可用包内 `platforms/arch/PKGBUILD`。详见 [Arch Linux README](platforms/arch/README.md)。
+- **Windows 10/11**：下载 GitHub Release 中的 `life-os-windows-1.0.2.zip`，解压后运行 `platforms\windows\install.ps1`（用户级安装，无需管理员）；或在本目录执行 `powershell -ExecutionPolicy Bypass -File platforms\windows\install.ps1`。详见 [Windows README](platforms/windows/README.md)。
+- **Arch Linux**：下载 GitHub Release 中的 `life-os-arch-1.0.2.tar.gz`，校验后解包并运行 `sh life-os-1.0.2/platforms/arch/install.sh`；也可用包内 `platforms/arch/PKGBUILD`。详见 [Arch Linux README](platforms/arch/README.md)。
 - 平台总览、归档内容与校验：[docs/platforms.md](docs/platforms.md)。
 
 ## 数据在哪里
@@ -114,7 +114,7 @@ docs/                      用户、快捷键、备份恢复、故障排查、�
 
 ## 已知限制（如实说明）
 
-- **平台运行验证状态**：两个发布包均由 `scripts/build-release.mjs` 构建（`dist/life-os-windows-1.0.1.zip`、`dist/life-os-arch-1.0.1.tar.gz`），并通过归档清单、权限位、哈希与 `--verify` 复算。Windows 产物在本机真实安装与冒烟通过（`platform_windows: passed`）；Arch Linux 目前只有源码构建包，尚未在真实 Arch 宿主运行，清单中如实标记为 `unverified`，需在 Arch 宿主运行 `node platforms/arch/smoke.mjs` 取证。
+- **平台运行验证状态**：两个发布包均由 `scripts/build-release.mjs` 构建（`dist/life-os-windows-1.0.2.zip`、`dist/life-os-arch-1.0.2.tar.gz`），并通过归档清单、权限位、哈希与 `--verify` 复算。Windows 产物在本机真实安装与冒烟通过（`platform_windows: passed`）；Arch Linux 目前只有源码构建包，尚未在真实 Arch 宿主运行，清单中如实标记为 `unverified`，需在 Arch 宿主运行 `node platforms/arch/smoke.mjs` 取证。
 - 闹钟提醒只在应用运行期间触发，通过终端内通知与可选响铃提示；不注册系统级后台定时任务。
 - 语法着色为轻量词法级，不是完整解析器；大文件预览/阅读有大小上限并给出提示。
 - 数据库为单用户本地文件存储，不支持多进程并发写入（单实例锁会阻止第二个写入进程）。

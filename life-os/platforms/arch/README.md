@@ -1,6 +1,6 @@
 # life-os · Arch Linux
 
-本地优先的个人生活系统，离线终端 TUI 应用。数据保存在用户自己的 XDG 目录。**本平台发布归档 `dist/life-os-arch-1.0.1.tar.gz` 已构建并通过归档/权限/哈希/可复现校验，但本次运行仅在 Windows 宿主，未在真实 Arch 宿主运行验证。**
+本地优先的个人生活系统，离线终端 TUI 应用。数据保存在用户自己的 XDG 目录。**本平台发布归档 `dist/life-os-arch-1.0.2.tar.gz` 已构建并通过归档/权限/哈希/可复现校验，但本次运行仅在 Windows 宿主，未在真实 Arch 宿主运行验证。**
 
 ## 环境要求
 
@@ -13,11 +13,11 @@
 
 ### 方式 A：用户级安装脚本（推荐，无需 root）
 
-使用发布包（在任意目录解包，顶层为 `life-os-1.0.1/`）：
+使用发布包（在任意目录解包，顶层为 `life-os-1.0.2/`）：
 
 ```sh
-tar -xzf life-os-arch-1.0.1.tar.gz
-cd life-os-1.0.1
+tar -xzf life-os-arch-1.0.2.tar.gz
+cd life-os-1.0.2
 sh platforms/arch/install.sh
 ```
 
@@ -38,7 +38,7 @@ sh platforms/arch/install.sh
 
 ### 方式 B：PKGBUILD / pacman 包
 
-1. 将发布归档 `life-os-arch-1.0.1.tar.gz`（顶层 `life-os-1.0.1/`）复制到 `PKGBUILD` 同目录；`PKGBUILD` 的 `source` 已指向 `life-os-arch-$pkgver.tar.gz`。
+1. 将发布归档 `life-os-arch-1.0.2.tar.gz`（顶层 `life-os-1.0.2/`）复制到 `PKGBUILD` 同目录；`PKGBUILD` 的 `source` 已指向 `life-os-arch-$pkgver.tar.gz`。
 2. `makepkg -ci`；`PKGBUILD` 的 `package()` 把运行时安装到 `/opt/life-os` 并生成 `/usr/bin/life-os`。
 3. `PKGBUILD` 默认 `sha256sums=('SKIP')` 仅用于本地非发布试验；正式提交 AUR/发布前必须替换为真实校验和。本 Windows 运行只完成源码发行归档的构建与校验，未实际运行 `makepkg`、未生成 `.pkg.tar.zst`，也未在 Arch 宿主运行验证。
 

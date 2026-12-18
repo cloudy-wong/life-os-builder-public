@@ -7,7 +7,7 @@
 <a href="#-下载与安装"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Windows%2010%2F11-2ea44f?style=for-the-badge&logo=windows11&logoColor=white" alt="下载 Windows 版"></a>
 <a href="#-下载与安装"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Arch%20Linux%20x86__64-1793d1?style=for-the-badge&logo=archlinux&logoColor=white" alt="下载 Arch Linux 版"></a>
 
-[![GitHub Release](https://img.shields.io/github/v/release/cloudy-wong/life-os-builder-public?display_name=tag&sort=semver&style=flat-square&logo=github)](https://github.com/cloudy-wong/life-os-builder-public/releases/tag/v1.0.1)
+[![GitHub Release](https://img.shields.io/github/v/release/cloudy-wong/life-os-builder-public?display_name=tag&sort=semver&style=flat-square&logo=github)](https://github.com/cloudy-wong/life-os-builder-public/releases/tag/v1.0.2)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 ![Node.js ≥ 20](https://img.shields.io/badge/Node.js-%E2%89%A520-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-0-0ea5e9?style=flat-square)
@@ -69,12 +69,12 @@
 
 ## 🚀 下载与安装
 
-**当前版本：[v1.0.1](https://github.com/cloudy-wong/life-os-builder-public/releases/tag/v1.0.1)** · 支持 **Windows 10/11 x64** 与 **Arch Linux x86_64**
+**当前版本：[v1.0.2](https://github.com/cloudy-wong/life-os-builder-public/releases/tag/v1.0.2)** · 支持 **Windows 10/11 x64** 与 **Arch Linux x86_64**
 
 | 系统 | 下载 | 包内包含 |
 |---|---|---|
-| 🪟 Windows 10/11 | [`life-os-windows-1.0.1.zip`](https://github.com/cloudy-wong/life-os-builder-public/releases/download/v1.0.1/life-os-windows-1.0.1.zip) | 应用源码、启动器、用户级安装脚本 |
-| 🐧 Arch Linux | [`life-os-arch-1.0.1.tar.gz`](https://github.com/cloudy-wong/life-os-builder-public/releases/download/v1.0.1/life-os-arch-1.0.1.tar.gz) | 应用源码、`install.sh`、`PKGBUILD` |
+| 🪟 Windows 10/11 | [`life-os-windows-1.0.2.zip`](https://github.com/cloudy-wong/life-os-builder-public/releases/download/v1.0.2/life-os-windows-1.0.2.zip) | 应用源码、启动器、用户级安装脚本 |
+| 🐧 Arch Linux | [`life-os-arch-1.0.2.tar.gz`](https://github.com/cloudy-wong/life-os-builder-public/releases/download/v1.0.2/life-os-arch-1.0.2.tar.gz) | 应用源码、`install.sh`、`PKGBUILD` |
 
 > [!IMPORTANT]
 > 两个平台都必须先安装 **Node.js ≥ 20**（`node --version` 可查看版本）。应用本身没有第三方 npm 依赖。
@@ -86,8 +86,8 @@
 在 PowerShell 中进入压缩包所在目录，解压并运行安装脚本。安装到当前用户目录，不需要管理员权限：
 
 ```powershell
-Expand-Archive .\life-os-windows-1.0.1.zip -DestinationPath .
-powershell -NoProfile -ExecutionPolicy Bypass -File .\life-os-1.0.1\platforms\windows\install.ps1
+Expand-Archive .\life-os-windows-1.0.2.zip -DestinationPath .
+powershell -NoProfile -ExecutionPolicy Bypass -File .\life-os-1.0.2\platforms\windows\install.ps1
 ```
 
 装好后**新开一个终端**运行 `life-os`（安装器默认把安装目录加入当前用户的 PATH）；启动器位于 `%LOCALAPPDATA%\Programs\life-os\life-os.cmd`。如果这个终端是在安装前就打开的，直接运行启动器的完整路径，或关掉终端重开。也可以不安装，直接运行解压目录里的 `platforms\windows\life-os.cmd`。
@@ -105,8 +105,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\life-os-1.0.1\platforms\wi
 
 ```bash
 sha256sum -c SHA256SUMS.txt --ignore-missing
-tar -xzf life-os-arch-1.0.1.tar.gz
-sh life-os-1.0.1/platforms/arch/install.sh
+tar -xzf life-os-arch-1.0.2.tar.gz
+sh life-os-1.0.2/platforms/arch/install.sh
 ```
 
 安装脚本会在 `~/.local/bin/life-os` 生成启动器；如果这个目录不在 `PATH` 中，需要自行加入。包内也带有 `platforms/arch/PKGBUILD`，但当前版本没有在真实 Arch 上执行过 `makepkg`，详见 [Arch Linux 使用说明](life-os/platforms/arch/README.md)。
@@ -170,7 +170,7 @@ life-os-builder-public/
 
 [`builder/`](builder/README.md) 把一次长周期的开发拆成九个阶段：**架构 → 核心 → 功能 A/B/C → 平台 → 质量 → 独立验证 → 打包**。每个阶段都有明确的输入、要做的事和检查命令；检查不过就不会进入下一阶段。所有进度写在磁盘上，换一个会话也能接着做，最后由独立的 DSH 会话或 subagent 验证，而不是让写代码的一方给自己打分。
 
-下载 [`life-os-builder-1.0.0.zip`](https://github.com/cloudy-wong/life-os-builder-public/releases/download/v1.0.1/life-os-builder-1.0.0.zip) 解压后即可开始：
+下载 [`life-os-builder-1.0.0.zip`](https://github.com/cloudy-wong/life-os-builder-public/releases/download/v1.0.2/life-os-builder-1.0.0.zip) 解压后即可开始：
 
 ```bash
 node checks/lifeos.mjs doctor
@@ -190,13 +190,16 @@ node checks/lifeos.mjs next --run life-os-run
 
 | 检查项 | 结果 | 说明 |
 |---|---|---|
-| 自动测试 | ✅ **165 / 165 通过** | 27 个测试文件全部通过 |
-| 代码覆盖率 | ✅ 达标 | 核心代码行覆盖率 **89.96%**，全部被测源码 **85.16%** |
+| 自动测试 | ✅ **168 / 168 通过** | 28 个测试文件全部通过 |
+| 代码覆盖率 | ✅ 达标 | 核心代码行覆盖率 **90.15%**，全部被测源码 **85.24%** |
 | 静态检查 | ✅ 通过 | 代码、文档链接与命令示例、密钥与遥测扫描 |
 | 终端交互冒烟测试 | ✅ **12 / 12 通过** | 真实子进程、80×24 终端、数字键导航、表单输入、主题、退出与重启持久化，2400 次尺寸变化 |
 | Windows 真实窗口测试 | ✅ **17 / 17 通过** | 对源码与发布 ZIP 的解压副本分别测试：安装、重启后数据保留、连续缩放、最大化／还原、退出 |
 | Arch Linux 归档 | ✅ 构建与静态校验通过 | 归档内容、Unix 权限、SHA-256 检查通过；**尚未在真实 Arch 系统上安装和运行**（`unverified`） |
 | life-os-builder 维护检查 | ✅ 通过 | 交付完整性检查通过；26 项自测、8 步安装／卸载验收全部通过 |
+
+> [!TIP]
+> **1.0.2 修复 Windows 旧式控制台标题栏消失**：在经典 `conhost` 中，`·` 等符号可能按两列显示，曾让底部状态栏多出两列并触发整屏上滚，把顶部标题栏推出屏幕。新版仅在旧式 Windows 控制台启用底行保守宽度，把标题、菜单和状态栏全部留在屏幕内。
 
 > [!NOTE]
 > 完整数据、测试方法和已知问题见 [质量说明](life-os/docs/quality.md) 与 [平台说明](life-os/docs/platforms.md)。Arch Linux 的真实安装与运行验证仍待补上；在真实 Arch 上运行 `node platforms/arch/smoke.mjs` 可以补充这一项。
@@ -205,7 +208,7 @@ node checks/lifeos.mjs next --run life-os-run
 
 `life-os/` 最初由这里的 `builder/` 在一次真实执行中生成，后来移除了 Android/Termux 和 Web 部分，只保留 **Windows 与 Arch Linux**，并重新完成测试、文档和打包。更早的运行记录、生成日志和个人数据没有收录在这里。
 
-仓库只保存源码、文档和 README 用到的图片；安装包、覆盖率报告、运行日志和测试输出不进入版本控制。需要安装包时请到 [Releases](https://github.com/cloudy-wong/life-os-builder-public/releases/tag/v1.0.1) 下载，校验文件与各产物的 SHA-256 也随该版本提供。
+仓库只保存源码、文档和 README 用到的图片；安装包、覆盖率报告、运行日志和测试输出不进入版本控制。需要安装包时请到 [Releases](https://github.com/cloudy-wong/life-os-builder-public/releases/tag/v1.0.2) 下载，校验文件与各产物的 SHA-256 也随该版本提供。
 
 ## 📄 许可证
 

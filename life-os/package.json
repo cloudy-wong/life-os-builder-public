@@ -1,6 +1,6 @@
 {
   "name": "life-os",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "本地优先的 TUI 个人生活与工作管理系统（Windows 10/11 与 Arch Linux；无 Web 入口）",
   "type": "module",
   "license": "MIT",

@@ -81,8 +81,8 @@ export class TerminalAdapter {
 }
 
 /** 把 TUI 一帧渲染成带光标归位的 ANSI 字符串（终端与虚拟终端共用）。 */
-export function frameToAnsi(screen, { color = true } = {}) {
-  return `\x1b[H${screen.toAnsi({ color })}\x1b[0m`;
+export function frameToAnsi(screen, { color = true, legacyBottom = false } = {}) {
+  return `\x1b[H${screen.toAnsi({ color, legacyBottom })}\x1b[0m`;
 }
 
 /** 标出屏幕尚未被任何字符占据的单元格（终端的“空白”其实是有状态的空格）。 */

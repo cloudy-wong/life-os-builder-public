@@ -67,6 +67,20 @@ const ZERO_WIDTH_RANGES = [
   [0x20d0, 0x20ff],
 ];
 
+/**
+ * 旧式 Windows 控制台（conhost）是否可能把部分“东亚宽度不明确”的字符画成两列。
+ * Windows Terminal / VS Code / ConEmu / mintty 等现代终端有自己的环境标记，不启用兼容裁剪。
+ * DSH_LIFEOS_LEGACY_CONSOLE=1/0 可显式覆盖（用于真控制台回归和跨平台测试）。
+ */
+export function isLegacyWindowsConsole(env = process.env, stdout = process.stdout, platform = process.platform) {
+  const forced = env && env.DSH_LIFEOS_LEGACY_CONSOLE;
+  if (forced === '1') return true;
+  if (forced === '0') return false;
+  if (platform !== 'win32' || !stdout || !stdout.isTTY) return false;
+  const e = env || {};
+  return !(e.WT_SESSION || e.TERM_PROGRAM || e.ConEmuANSI === 'ON' || e.ANSICON);
+}
+
 /** 单个码点的终端列宽（0 组合符 / 1 半角 / 2 全角）。 */
 export function charWidth(cpOrChar) {
   const cp = typeof cpOrChar === 'number' ? cpOrChar : String(cpOrChar).codePointAt(0);
@@ -291,16 +305,30 @@ export class Screen {
     return out.join('\n');
   }
 
-  /** 渲染为 ANSI：逐行定位写入 + 样式；color=false 时仅输出纯文本。 */
-  toAnsi({ color = true } = {}) {
+  /**
+   * 渲染为 ANSI：逐行定位写入 + 样式；color=false 时仅输出纯文本。
+   * legacyBottom=true 时，最后一行按旧式 Windows 控制台的保守宽度排布：
+   * 光标签(U+00B7)、部分箭头/符号在中文代码页下实际占两列，而 charWidth 按通用宽度计一列。
+   * 若这类字符让底行超出 cols，控制台会把整屏上滚一行，顶栏标题随之消失。
+   * 因此只对底行预留这部分宽度：优先舍弃末尾的无样式填充空格，必要时截掉底行尾部。
+   * 其他行最多溢出到下一行并被后续定位覆盖；正常终端不启用此兼容模式，保持原样。
+   */
+  toAnsi({ color = true, legacyBottom = false } = {}) {
     let out = '';
     for (let y = 0; y < this.rows; y += 1) {
       out += `\x1b[${y + 1};1H`;
       let currentSgr = null;
       let buf = '';
+      let remaining = this.cols;
       for (let x = 0; x < this.cols; x += 1) {
         const c = this.cells[y][x];
         if (c.width === 0) continue;
+        if (legacyBottom && y === this.rows - 1) {
+          // 保守上界：单列的非 ASCII 字符（包括歧义宽度字符与普通重音字母）都按两列计。
+          const worst = charWidth(c.ch) === 1 && /[^\x00-\x7f]/.test(c.ch) ? 2 : charWidth(c.ch);
+          if (worst > remaining) break;
+          remaining -= worst;
+        }
         const sgr = color ? styleToSgr(c.style) : '';
         if (sgr !== currentSgr) {
           buf += `\x1b[0${sgr ? `;${sgr}` : ''}m`;

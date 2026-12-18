@@ -88,7 +88,7 @@ async function main() {
     const launcher = path.join(binDir, 'life-os');
     check('生成可执行启动器并安装应用运行时', fs.existsSync(launcher) && fs.existsSync(path.join(appDir, 'bin', 'life-os.mjs')) && fs.existsSync(path.join(appDir, 'core', 'app.mjs')) && fs.existsSync(path.join(appDir, 'services', 'context.mjs')));
     const ver = spawnSync(launcher, ['--version'], { env, encoding: 'utf8', timeout: 30000 });
-    check('启动器可运行并从任意目录输出正确版本', ver.status === 0 && (ver.stdout || '').trim() === '1.0.1', `status=${ver.status} out=${(ver.stdout || '').trim()}`);
+    check('启动器可运行并从任意目录输出正确版本', ver.status === 0 && (ver.stdout || '').trim() === '1.0.2', `status=${ver.status} out=${(ver.stdout || '').trim()}`);
     const dataDir = path.join(xdgData, 'life-os');
 
     tui = spawnTui(launcher, [], { cwd: tmpRoot, env });

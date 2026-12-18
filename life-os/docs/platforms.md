@@ -8,8 +8,8 @@ life-os 采用**单一 Node.js 内核**（`core/`、`services/`、`features/`）
 
 | 平台 | 发布产物 | 入口 / 安装 | 数据目录（默认） | 验证 |
 |---|---|---|---|---|
-| Windows 10/11 | `dist/life-os-windows-1.0.1.zip` | 完整包解压后运行 `platforms/windows/install.ps1`（用户级，无需管理员），或 `platforms/windows/life-os.cmd`、`bin/life-os.mjs` | `%APPDATA%\life-os` | 本机真实运行：`platform_windows` 冒烟、TUI 子进程冒烟、端到端测试 |
-| Arch Linux | `dist/life-os-arch-1.0.1.tar.gz` | 完整包解包后 `sh life-os-1.0.1/platforms/arch/install.sh`，或 `platforms/arch/PKGBUILD`（`makepkg -ci`） | `${XDG_DATA_HOME:-~/.local/share}/life-os` | 已构建并校验归档；未在 Arch 宿主运行，`platform_arch: unverified` |
+| Windows 10/11 | `dist/life-os-windows-1.0.2.zip` | 完整包解压后运行 `platforms/windows/install.ps1`（用户级，无需管理员），或 `platforms/windows/life-os.cmd`、`bin/life-os.mjs` | `%APPDATA%\life-os` | 本机真实运行：`platform_windows` 冒烟、TUI 子进程冒烟、端到端测试 |
+| Arch Linux | `dist/life-os-arch-1.0.2.tar.gz` | 完整包解包后 `sh life-os-1.0.2/platforms/arch/install.sh`，或 `platforms/arch/PKGBUILD`（`makepkg -ci`） | `${XDG_DATA_HOME:-~/.local/share}/life-os` | 已构建并校验归档；未在 Arch 宿主运行，`platform_arch: unverified` |
 
 详细安装、升级、卸载与故障排查见 [Windows README](../platforms/windows/README.md)、[Arch Linux README](../platforms/arch/README.md)。
 
@@ -17,8 +17,8 @@ life-os 采用**单一 Node.js 内核**（`core/`、`services/`、`features/`）
 
 `node scripts/build-release.mjs` 生成两个版本化归档、`dist/SHA256SUMS.txt` 与 `artifacts/release-manifest.json`：
 
-- `dist/life-os-windows-1.0.1.zip`：Windows 用户级 zip（含应用本体 + `platforms/windows` + `platforms/shared`）。
-- `dist/life-os-arch-1.0.1.tar.gz`：Arch Linux 源码发行包（顶层 `life-os-1.0.1/`，含应用本体 + `platforms/arch` 的 `install.sh`、`PKGBUILD`、`smoke.mjs` 与 `platforms/shared`）。
+- `dist/life-os-windows-1.0.2.zip`：Windows 用户级 zip（含应用本体 + `platforms/windows` + `platforms/shared`）。
+- `dist/life-os-arch-1.0.2.tar.gz`：Arch Linux 源码发行包（顶层 `life-os-1.0.2/`，含应用本体 + `platforms/arch` 的 `install.sh`、`PKGBUILD`、`smoke.mjs` 与 `platforms/shared`）。
 
 每个归档只携带本平台目录与 `shared`，不会混入另一平台的入口。安装脚本及 `bin/life-os.mjs` 具备可执行权限。`node scripts/build-release.mjs --verify` 从当前源码复算两端字节、哈希、清单与权限位。`platforms/arch/PKGBUILD` 的 `source` 为 `life-os-arch-$pkgver.tar.gz`，本地 `makepkg -ci` 前请将该归档复制到 `PKGBUILD` 同目录；正式提交 AUR 前将 `sha256sums=('SKIP')` 替换为发布归档的真实校验和。
 
@@ -36,7 +36,7 @@ life-os 采用**单一 Node.js 内核**（`core/`、`services/`、`features/`）
 node bin/life-os.mjs            # 启动 TUI（交互式终端）
 node bin/life-os.mjs tui        # 同上，显式子命令
 node bin/life-os.mjs doctor     # 自检：数据目录、schema、revision、锁
-node bin/life-os.mjs version    # 1.0.1
+node bin/life-os.mjs version    # 1.0.2
 node bin/life-os.mjs help       # 命令帮助
 ```
 

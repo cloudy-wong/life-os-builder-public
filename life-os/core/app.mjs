@@ -1,7 +1,7 @@
 // 应用外壳：键盘循环、视图切换、命令分发、状态/提示栏、通知与模态覆盖层。
 import path from 'node:path';
 import { StringDecoder as Utf8Decoder } from 'node:string_decoder';
-import { Screen, truncateToWidth, stringWidth, sanitizeText } from './tui/screen.mjs';
+import { Screen, truncateToWidth, stringWidth, sanitizeText, isLegacyWindowsConsole } from './tui/screen.mjs';
 import { InputDecoder } from './tui/input.mjs';
 import { resolveTheme, nextThemeName, THEME_LABELS, THEME_NAMES, DEFAULT_THEME } from './tui/theme.mjs';
 import { computeLayout, clampSize } from './tui/layout.mjs';
@@ -10,7 +10,7 @@ import { InfoModal, CommandPaletteModal } from './tui/modals.mjs';
 import { TerminalAdapter, frameToAnsi } from './terminal.mjs';
 import { createCoreBus } from './registry.mjs';
 
-export const APP_VERSION = '1.0.1';
+export const APP_VERSION = '1.0.2';
 
 export class App {
   constructor({
@@ -27,6 +27,7 @@ export class App {
     this.stdout = stdout;
     this.stdin = stdin;
     this.interactive = interactive;
+    this.legacyConsole = Boolean(interactive) && isLegacyWindowsConsole(this.env, this.stdout);
     const size0 = clampSize(cols, rows);
     this.cols = size0.cols;
     this.rows = size0.rows;
@@ -638,7 +639,7 @@ export class App {
       this._logError(err);
       return;
     }
-    try { this.adapter.write(frameToAnsi(screen, { color: this.color })); } catch (err) { this._logError(err); }
+    try { this.adapter.write(frameToAnsi(screen, { color: this.color, legacyBottom: this.legacyConsole })); } catch (err) { this._logError(err); }
   }
 
   stop(code = 0) {

@@ -66,7 +66,7 @@ life-os --version
 - 需要 Node.js 20+；发布包未捆绑 Node 运行时。
 - 经典 conhost 对部分 Unicode 符号与颜色支持有限；颜色从不作为唯一信息载体，可切换 ASCII 模式或高对比主题/无颜色模式。
 - 单写入者：同一数据目录同时只允许一个 life-os 进程；第二个进程会得到明确锁错误提示（`doctor --fix-lock` 可清理陈旧锁）。
-- 本机运行验证仅覆盖 Windows 10/11 x64；Arch Linux 已随两端构建生成发布归档（`dist/life-os-arch-1.0.1.tar.gz`）并通过归档/哈希/可复现校验，但未在 Arch 宿主运行验证，发布清单中如实标记 `unverified`。Android/Termux 已移出源码与发布范围。
+- 本机运行验证仅覆盖 Windows 10/11 x64；Arch Linux 已随两端构建生成发布归档（`dist/life-os-arch-1.0.2.tar.gz`）并通过归档/哈希/可复现校验，但未在 Arch 宿主运行验证，发布清单中如实标记 `unverified`。Android/Termux 已移出源码与发布范围。
 - 外部 shell/PTY 与后台常驻服务不在范围内；应用是完全离线 TUI。
 
 ## 验证

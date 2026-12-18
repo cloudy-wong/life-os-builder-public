@@ -12,6 +12,7 @@ builder/node_modules/
 
 # Local evidence, release staging and logs
 release-evidence/
+release-evidence-*/
 pkg-check/
 pkg-check-evidence/
 *.log

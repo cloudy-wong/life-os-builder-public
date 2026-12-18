@@ -56,7 +56,7 @@ docs/                           用户、快捷键、备份恢复、故障排查
 
 ## 6. 发布
 
-`node scripts/build-release.mjs` 读取 `package.json` 版本并核对 `core/app.mjs` 的 `APP_VERSION`，以固定排序与时间戳生成两端产物：`dist/life-os-windows-1.0.1.zip`（STORED zip）、`dist/life-os-arch-1.0.1.tar.gz`（ustar + gzip），写入 `dist/SHA256SUMS.txt` 与 `artifacts/release-manifest.json`。每个归档顶层目录为 `life-os-1.0.1/`，只包含本平台目录与 `shared`，不混入其他平台入口；安装脚本与 `bin/life-os.mjs` 保留可执行位；归档回读校验文件清单、版本、关键文件与权限。`--verify` 从源码逐字节复算两端产物并比对磁盘文件、校验和与清单。清单 `platforms.*.status` 只依据运行目录 `artifacts/platform-evidence.json`：Windows 本机真实验证为 `passed`；Arch Linux 无真实宿主证据时如实为 `unverified`，构建成功不冒充运行验证。
+`node scripts/build-release.mjs` 读取 `package.json` 版本并核对 `core/app.mjs` 的 `APP_VERSION`，以固定排序与时间戳生成两端产物：`dist/life-os-windows-1.0.2.zip`（STORED zip）、`dist/life-os-arch-1.0.2.tar.gz`（ustar + gzip），写入 `dist/SHA256SUMS.txt` 与 `artifacts/release-manifest.json`。每个归档顶层目录为 `life-os-1.0.2/`，只包含本平台目录与 `shared`，不混入其他平台入口；安装脚本与 `bin/life-os.mjs` 保留可执行位；归档回读校验文件清单、版本、关键文件与权限。`--verify` 从源码逐字节复算两端产物并比对磁盘文件、校验和与清单。清单 `platforms.*.status` 只依据运行目录 `artifacts/platform-evidence.json`：Windows 本机真实验证为 `passed`；Arch Linux 无真实宿主证据时如实为 `unverified`，构建成功不冒充运行验证。
 
 ## 7. 提交与边界
 

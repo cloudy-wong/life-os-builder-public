@@ -238,10 +238,10 @@ test('TUI 端到端：真实子进程完成 任务/习惯/日记/代码阅读/�
   // —— CLI 子命令：version 与 --version 都输出当前版本，未知命令仍返回 2 ——
   const verSub = spawnSync(process.execPath, [BIN, 'version'], { cwd: root, encoding: 'utf8', windowsHide: true });
   assert.equal(verSub.status, 0, `life-os version 应通过：${verSub.stderr}`);
-  assert.equal(verSub.stdout.trim(), '1.0.1');
+  assert.equal(verSub.stdout.trim(), '1.0.2');
   const verFlag = spawnSync(process.execPath, [BIN, '--version'], { cwd: root, encoding: 'utf8', windowsHide: true });
   assert.equal(verFlag.status, 0, `life-os --version 应通过：${verFlag.stderr}`);
-  assert.equal(verFlag.stdout.trim(), '1.0.1');
+  assert.equal(verFlag.stdout.trim(), '1.0.2');
   const unknown = spawnSync(process.execPath, [BIN, 'no-such-command'], { cwd: root, encoding: 'utf8', windowsHide: true });
   assert.equal(unknown.status, 2, '未知命令应返回退出码 2');
   assert.match(unknown.stderr, /未知命令/);

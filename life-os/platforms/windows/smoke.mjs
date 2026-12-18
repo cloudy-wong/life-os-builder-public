@@ -79,7 +79,7 @@ async function main() {
     const runLauncher = (args) => spawnSync(comspec, ['/d', '/s', '/c', `"${launcher}" ${args}`], { cwd: tmpRoot, env, encoding: 'utf8', timeout: 30000, windowsHide: true, windowsVerbatimArguments: true });
     const ver = runLauncher('--version');
     log(`launcher --version stdout: ${(ver.stdout || '').trim()}${ver.stderr ? ` stderr: ${ver.stderr.trim()}` : ''}`);
-    check('生成的 life-os.cmd 可从任意工作目录运行（--version）', ver.status === 0 && (ver.stdout || '').includes('1.0.1'), `status=${ver.status}`);
+    check('生成的 life-os.cmd 可从任意工作目录运行（--version）', ver.status === 0 && (ver.stdout || '').includes('1.0.2'), `status=${ver.status}`);
 
     // ---------- 2) 首次启动：经 launcher → cmd → node bin/life-os.mjs，真实 TUI 80x24 ----------
     tui = spawnTui(comspec, ['/d', '/s', '/c', `"${launcher}"`], { cwd: tmpRoot, env, windowsVerbatimArguments: true });

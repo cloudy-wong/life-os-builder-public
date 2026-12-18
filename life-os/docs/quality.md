@@ -1,6 +1,6 @@
 # 质量说明
 
-本文说明 life-os 1.0.1 的质量门槛、测试矩阵、实测结果与已知限制。数字来自可复现命令及其结果文件，不手工改写“通过”结论。交付 **Windows 10/11、Arch Linux 两端纯终端 TUI 发布包**；Windows 已在本机真实验证，Arch Linux 已构建归档但尚未在对应宿主运行验证；Android/Termux 与 Web 版本已移除。
+本文说明 life-os 1.0.2 的质量门槛、测试矩阵、实测结果与已知限制。数字来自可复现命令及其结果文件，不手工改写“通过”结论。交付 **Windows 10/11、Arch Linux 两端纯终端 TUI 发布包**；Windows 已在本机真实验证，Arch Linux 已构建归档但尚未在对应宿主运行验证；Android/Termux 与 Web 版本已移除。
 
 ## 1. 质量门槛
 
@@ -41,12 +41,12 @@ node scripts/build-release.mjs --verify
 
 ## 4. 实测结果（本次交付）
 
-- **Windows 平台冒烟**：`platforms/windows/smoke.mjs` 17/17 通过。除安装器/启动器/无 Web 残留/重启持久化外，本机真实 `conhost` 窗口经 Win32 改尺寸完成 6 次确定尺寸 + 80 次快速连续 resize（含 8 次最大化/还原）：`consoleType=conhost`、进程存活、真实 Ctrl-C 退出码 0；日志含控制台类型、尺寸序列与退出码。真实控制台不可用时命令非零失败并标注 `UNVERIFIED`，不跳过伪造。安装器默认把安装目录追加到当前用户 PATH，`-NoAddToPath` 可跳过；两种分支分别在本机实测，冒烟本身带 `-NoAddToPath` 隔离。对 `dist/life-os-windows-1.0.1.zip` 解压后的独立副本复跑同一冒烟，同样 17/17 通过，确认实际发布归档可安装、可运行并持久化。
+- **Windows 平台冒烟**：`platforms/windows/smoke.mjs` 17/17 通过。除安装器/启动器/无 Web 残留/重启持久化外，本机真实 `conhost` 窗口经 Win32 改尺寸完成 6 次确定尺寸 + 80 次快速连续 resize（含 8 次最大化/还原）：`consoleType=conhost`、进程存活、真实 Ctrl-C 退出码 0；日志含控制台类型、尺寸序列与退出码。真实控制台不可用时命令非零失败并标注 `UNVERIFIED`，不跳过伪造。安装器默认把安装目录追加到当前用户 PATH，`-NoAddToPath` 可跳过；两种分支分别在本机实测，冒烟本身带 `-NoAddToPath` 隔离。对 `dist/life-os-windows-1.0.2.zip` 解压后的独立副本复跑同一冒烟，同样 17/17 通过，确认实际发布归档可安装、可运行并持久化。
 - **TUI 冒烟**：12 项全通过（80×24 虚拟终端、真实子进程，收到 160205 字节输出），覆盖默认 `cyberpunk` 主题、`1`–`9`/`0`/`-` 直达、方向键遍历 11 个视图与首尾停止、控件内方向键语义、表单光标编辑、五主题循环、9 种尺寸与 2400 次 resize、真实子进程持久化。
-- **测试套件**：`full-tests` 运行 27 个测试文件、165 项全部通过。最新完整回归中 `core/` 行覆盖率为 89.96%（4675/5197 行，23 个文件，阈值 70%）；全部被测源码 85.16%（12979/15240 行，59 个文件；V8 覆盖率与计时存在正常的运行间波动）。
-- **性能（带覆盖率插桩实测，Windows 10 Pro x64 / Node v24.19.0 / 4 逻辑核）**：启动首帧中位 254.06ms（阈值 3000ms）、1 万条任务真实事务交互中位 0.97ms（阈值 200ms）、1 万条任务搜索中位 19.30ms（阈值 1000ms）；详细样本与环境见 `test-results/perf-results.json`。
+- **测试套件**：`full-tests` 运行 28 个测试文件、168 项全部通过。最新完整回归中 `core/` 行覆盖率为 90.15%（4711/5226 行，23 个文件，阈值 70%）；全部被测源码 85.24%（13015/15269 行，59 个文件；V8 覆盖率与计时存在正常的运行间波动）。其中新增的旧式 Windows 控制台宽度兼容回归覆盖检测、底行保守裁剪、默认行为不变。
+- **性能（带覆盖率插桩实测，Windows 10 Pro x64 / Node v24.19.0 / 4 逻辑核）**：启动首帧中位 512.31ms（阈值 3000ms）、1 万条任务真实事务交互中位 1.38ms（阈值 200ms）、1 万条任务搜索中位 34.07ms（阈值 1000ms）；详细样本与环境见 `test-results/perf-results.json`。
 - **静态门**：`lint.mjs` 通过；`security-scan.mjs` 通过（含 Web 移除断言）；`docs-check.mjs` 通过。
-- **发布**：`build-release.mjs` 生成 `dist/life-os-windows-1.0.1.zip`（115 个文件）、`dist/life-os-arch-1.0.1.tar.gz`（114 个文件）、`SHA256SUMS.txt` 与 `artifacts/release-manifest.json`；`--verify` 从源码对两端产物逐字节复算通过，最终归档的 SHA-256 与大小随 GitHub Release 附件公布。归档回读核对文件清单、关键文件、版本、平台目录隔离（各归档只含自身平台目录与 `shared`）及安装脚本/`bin/life-os.mjs` 的可执行位。Windows 清单为 `passed`（本机平台证据），Arch Linux 为 `unverified`（尚未在对应宿主真实运行）；两端均完成构建校验，只有 Windows 完成本机运行验证。
+- **发布**：`build-release.mjs` 生成 `dist/life-os-windows-1.0.2.zip`（116 个文件）、`dist/life-os-arch-1.0.2.tar.gz`（115 个文件）、`SHA256SUMS.txt` 与 `artifacts/release-manifest.json`；`--verify` 从源码对两端产物逐字节复算通过，最终归档的 SHA-256 与大小随 GitHub Release 附件公布。归档回读核对文件清单、关键文件、版本、平台目录隔离（各归档只含自身平台目录与 `shared`）及安装脚本/`bin/life-os.mjs` 的可执行位。Windows 清单为 `passed`（本机平台证据），Arch Linux 为 `unverified`（尚未在对应宿主真实运行）；两端均完成构建校验，只有 Windows 完成本机运行验证。
 
 > 以上结果来自本次运行环境（Windows，Node v24.19.0）。覆盖率与最新计数见运行目录 `artifacts/coverage-summary.json` 与各命令的原始输出。
 
