@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "name": "life-os-builder",
+  "version": "1.0.0",
+  "entry": "AGENTS.md",
+  "skill": "SKILL.md",
+  "controller": "checks/lifeos.mjs",
+  "license": "LICENSE",
+  "target_contract": "seed/life-os.contract.json",
+  "scope": "本轮交付 life-os-builder 编排器；执行者在 <run>/workspace 生成完整生产级 life-os；不包含预写的 life-os 成品。",
+  "non_goals": [
+    "不包含 life-os 源码或预编译 exe/归档包",
+    "控制器不调用模型、不管理凭据、不自动启动 DSH 会话",
+    "不实现云账号、云同步、多人协作与托管服务"
+  ],
+  "task_checks": [
+    {
+      "name": "结构、manifest、链接、行数与目标规范校验",
+      "command": "node checks/verify_delivery.mjs",
+      "script": "checks/verify_delivery.mjs",
+      "evidence": "node checks/verify_delivery.mjs"
+    },
+    {
+      "name": "控制器自测（有效与无效夹具）",
+      "command": "node checks/selftest.mjs",
+      "script": "checks/selftest.mjs",
+      "evidence": "node checks/selftest.mjs"
+    },
+    {
+      "name": "安装、发布 ZIP 与干净环境验收",
+      "command": "node checks/acceptance.mjs",
+      "script": "checks/acceptance.mjs",
+      "evidence": "node checks/acceptance.mjs"
+    }
+  ],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "role": "entry",
+      "sha256": "2a095edbbd9f36cdc18ff27a8b4e2771816450f22393ecb05eadfb135d0d2c85",
+      "version": "1.0.0"
+    },
+    {
+      "path": "checks/acceptance.mjs",
+      "role": "check",
+      "sha256": "7da3c9d7a8f9614dc9ece5869cdd33227f21de336c9d691e01197b1870f98b5b",
+      "version": "1.0.0"
+    },
+    {
+      "path": "checks/lib/constants.mjs",
+      "role": "check",
+      "sha256": "3a52d8950c80e7bd64c723974ebe78d14144dc9bf7999ec8d39979bc0558b03c",
+      "version": "1.0.0"
+    },
+    {
+      "path": "checks/lib/context.mjs",
+      "role": "check",
+      "sha256": "664ef20d035ffd2ff8a4cdd45ef41a6033524f286d33ed6b437e2e0b31d9048c",
+      "version": "1.0.0"
+    },
+    {
+      "path": "checks/lib/gates.mjs",
+      "role": "check",
+      "sha256": "7a5b4874352100a6a3e83aaeaedaaffe86b531956e4abdbce7d70bea135d98f8",
+      "version": "1.0.0"
+    },
+    {
+      "path": "checks/lib/manifest.mjs",
+      "role": "check",
+      "sha256": "feb60c294b5e2d6db7912c223e0fff2a04542bed5ebedf030ecdf3a09c7f8afe",
+      "version": "1.0.0"
+    },
+    {
+      "path": "checks/lib/plan.mjs",
+      "role": "check",
+      "sha256": "ea64b12fd3f239f5298dbc82b8cbe57f852e4dabaf9cb51e8602fae08b5d5d9c",
+      "version": "1.0.0"
+    },
+    {
+      "path": "checks/lib/state.mjs",
+      "role": "check",
+      "sha256": "14014a4f786c54eecb277f8a60c663f26e12571ab469e72f2b8e8c482f7a21f7",
+      "version": "1.0.0"
+    },
+    {
+      "path": "checks/lib/util.mjs",
+      "role": "check",
+      "sha256": "5bf1fc45c59d11c4ed4b39c13d6228764c194813084be4fa21925b6e1972bd0e",
+      "version": "1.0.0"
+    },
+    {
+      "path": "checks/lib/verifier.mjs",
+      "role": "check",
+      "sha256": "73a7c204cd5af676378cd35e1ec9f3a282ea69830ea61c367aba23133f456919",
+      "version": "1.0.0"
+    },
+    {
+      "path": "checks/lib/zip.mjs",
+      "role": "check",
+      "sha256": "d72ace2d5b3fdfeaf64e0df616bd925d22bbb1b92c600eca49a71b8ca040eb89",
+      "version": "1.0.0"
+    },
+    {
+      "path": "checks/lifeos.mjs",
+      "role": "check",
+      "sha256": "47785846761b8f2fb16d1f30fef45ff8a2522cc3cfa6cef8a1ecbc7c674230f6",
+      "version": "1.0.0"
+    },
+    {
+      "path": "checks/selftest.mjs",
+      "role": "check",
+      "sha256": "cf0fb1cb003adf5f8fc44d9ddb922fa8d626dc31a590cfeb30e7f636f91c1bf1",
+      "version": "1.0.0"
+    },
+    {
+      "path": "checks/verify_delivery.mjs",
+      "role": "check",
+      "sha256": "bc4ef2c2e398400e22cf0fc397b77838a39e10cbc1de35c0a4b959f161d053d5",
+      "version": "1.0.0"
+    },
+    {
+      "path": "config/budgets.json",
+      "role": "config",
+      "sha256": "2f1923bb2dda681f637e918e7219301c77b318ae423e177d387592594cb0968d",
+      "version": "1.0.0"
+    },
+    {
+      "path": "config/stages.json",
+      "role": "config",
+      "sha256": "85565410b9331a5f51f292e0932666c10e60e6161a3a6938839702187ad52af0",
+      "version": "1.0.0"
+    },
+    {
+      "path": "config/work-packages.json",
+      "role": "config",
+      "sha256": "a2d464d9b12868a135614990e51a877689c8ade70e71c7727ca2da01e4f5be6d",
+      "version": "1.0.0"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "role": "doc",
+      "sha256": "89af0ba31522db2e1b24bc5af03887fb73e0e0cf60a80ecf536fc51b34c0e2cf",
+      "version": "1.0.0"
+    },
+    {
+      "path": "docs/LLM_PRINCIPLES.md",
+      "role": "doc",
+      "sha256": "00f0ca1f9d3f810cae0d32ea53aa6687772c6a06eb95aecd8e2ef02a4cd73ef3",
+      "version": "1.0.0"
+    },
+    {
+      "path": "docs/PROMPT_FOUNDRY_INHERITANCE.md",
+      "role": "doc",
+      "sha256": "ace3537c34f82a8676b2ec1fe540bc006894be7598b5a32ccc54371549d228f2",
+      "version": "1.0.0"
+    },
+    {
+      "path": "docs/RISK_REGISTER.md",
+      "role": "doc",
+      "sha256": "e9e39eb2e26fd20ca951d634839e05eb84ae495d8241e65dc75dcad9dd153eea",
+      "version": "1.0.0"
+    },
+    {
+      "path": "docs/RUNBOOK.md",
+      "role": "doc",
+      "sha256": "f3ebfe6de82bd20d561b6a81cd3059901c8c2648a633283a353d9c1a0c9154ee",
+      "version": "1.0.0"
+    },
+    {
+      "path": "INDEX.md",
+      "role": "entry",
+      "sha256": "6029b86c2ff7af7f8b7cd8de2cb9c56028031bbafb0cf137bad955e1bc39e3f9",
+      "version": "1.0.0"
+    },
+    {
+      "path": "LICENSE",
+      "role": "license",
+      "sha256": "aace40cff182eaab4563c88deeaf9a60179f883c5d8541e17abfda551fbf51ff",
+      "version": "1.0.0"
+    },
+    {
+      "path": "modules/10-architecture.md",
+      "role": "module",
+      "sha256": "01aeb63545058b73d6fd6eb0cdac77e6b781185cd317ab32ca4d9df500c0107b",
+      "version": "1.0.0"
+    },
+    {
+      "path": "modules/20-core.md",
+      "role": "module",
+      "sha256": "feb2a2bc93f9a93d7f6bb351a9f225cb1c48efbe40fc093c09478335515b5e14",
+      "version": "1.0.0"
+    },
+    {
+      "path": "modules/30-features-a.md",
+      "role": "module",
+      "sha256": "fac55c1c3b98a22e26f597231267c14ae44e6c0841f39fbc0138924759fdf1f5",
+      "version": "1.0.0"
+    },
+    {
+      "path": "modules/40-features-b.md",
+      "role": "module",
+      "sha256": "275b5e4b024a3296115cd93c353c346769173bbd1f684473a3899a9ff458c854",
+      "version": "1.0.0"
+    },
+    {
+      "path": "modules/50-features-c.md",
+      "role": "module",
+      "sha256": "7e7bad66f05c4388fbc8b37d8f5c7423df3335b1246e2f751da5652a1506e003",
+      "version": "1.0.0"
+    },
+    {
+      "path": "modules/60-platforms.md",
+      "role": "module",
+      "sha256": "1e73b3cde7e42b0832cf09ed36ab7e8ea571bcb7658d2f124da0077894184331",
+      "version": "1.0.0"
+    },
+    {
+      "path": "modules/70-quality.md",
+      "role": "module",
+      "sha256": "b269610e19fd2fdb975663985ee2f5fa02ebb137b9946241e68f9b5b2487acb5",
+      "version": "1.0.0"
+    },
+    {
+      "path": "modules/80-verify.md",
+      "role": "module",
+      "sha256": "38e79831ff594f1618c320183b26bed101528efe7bbdb421ee56ec61c6c5e447",
+      "version": "1.0.0"
+    },
+    {
+      "path": "modules/90-package.md",
+      "role": "module",
+      "sha256": "afc58ddb5b7a7264d92284a4bb0972db5852919b792534e6dd532530485efbd0",
+      "version": "1.0.0"
+    },
+    {
+      "path": "modules/95-repair.md",
+      "role": "module",
+      "sha256": "163d581d358b6636242efad8fa3e2db4dd3d0fd46367ddf2b95cb721f43fe611",
+      "version": "1.0.0"
+    },
+    {
+      "path": "package.json",
+      "role": "metadata",
+      "sha256": "8ef3461406254ea04104f8e570b9b9937f594800697546bf08255d111dbe360f",
+      "version": "1.0.0"
+    },
+    {
+      "path": "README.md",
+      "role": "entry",
+      "sha256": "5bf964c25a7b692fbdd53108b02c726fd20f7ff00dadc8877b723a4b17f0aca2",
+      "version": "1.0.0"
+    },
+    {
+      "path": "scripts/build-release.mjs",
+      "role": "script",
+      "sha256": "4f307aa6ae40b0674f4d0bdc6a0e96f8bf3a310c42cffe0b086c9f530ae08e8d",
+      "version": "1.0.0"
+    },
+    {
+      "path": "scripts/install.mjs",
+      "role": "script",
+      "sha256": "3a2f8a0cdf197c3c3123638f4fc4aef97605a3a69aa629310e9fb67b9c2401a1",
+      "version": "1.0.0"
+    },
+    {
+      "path": "seed/life-os.contract.json",
+      "role": "target-contract",
+      "sha256": "1d11f88adfb2c6165026339a517ecb428be72f71597c202f819c1fd2250473af",
+      "version": "1.0.0"
+    },
+    {
+      "path": "seed/life-os.contract.md",
+      "role": "target-contract",
+      "sha256": "c90d1f9a236e49144db700d5a77f03f0aedb50772af2b02240a6bec45b216cb0",
+      "version": "1.0.0"
+    },
+    {
+      "path": "SKILL.md",
+      "role": "entry",
+      "sha256": "aa0265ba1b53381ed14dd11a016879d9c604a46c91676d1e39c39c8b79e42769",
+      "version": "1.0.0"
+    },
+    {
+      "path": "START-HERE.md",
+      "role": "entry",
+      "sha256": "4405d7c958e36cabcd18993dc3c88371ec3431c3e3e4a736b6d16008c24f24eb",
+      "version": "1.0.0"
+    },
+    {
+      "path": "templates/architecture-decisions.template.json",
+      "role": "template",
+      "sha256": "ef3356c7102331420153a3188ab3e1695c15c28666377f1356364b5c0f247068",
+      "version": "1.0.0"
+    },
+    {
+      "path": "templates/handoff.template.json",
+      "role": "template",
+      "sha256": "005db8870db1352d5eb7a59ef774c9866b26a8886156931f964e7ea1a9edd8e0",
+      "version": "1.0.0"
+    },
+    {
+      "path": "templates/plan.template.json",
+      "role": "template",
+      "sha256": "851ad6b7e7e9463b9b372a5dd357b730b3df19a33e486a53f8df627af38520da",
+      "version": "1.0.0"
+    },
+    {
+      "path": "templates/platform-evidence.template.json",
+      "role": "template",
+      "sha256": "1f074e464f7bcd1461590f0a1f5685bd0f1d551348a334878afac91939408da3",
+      "version": "1.0.0"
+    },
+    {
+      "path": "templates/quality-report.template.json",
+      "role": "template",
+      "sha256": "7da248a591ab2320f0d46ba2c9e3da90cdab90fecc5c17d748cec6c7741dc270",
+      "version": "1.0.0"
+    },
+    {
+      "path": "templates/release-manifest.template.json",
+      "role": "template",
+      "sha256": "cfb06f868988c32963e81f34b200e5888b270f148d8d7370769ee73bc89c77c6",
+      "version": "1.0.0"
+    },
+    {
+      "path": "templates/verification.template.json",
+      "role": "template",
+      "sha256": "2e7983a2bf41aa28bfaa6953b95257387456a8571dfcc3373e774641ef489159",
+      "version": "1.0.0"
+    },
+    {
+      "path": "templates/verifier-report.template.json",
+      "role": "template",
+      "sha256": "5311ed526c96843ddb41d45c027416c0d5a338a595b7076fe41de91d4f4ec7e6",
+      "version": "1.0.0"
+    },
+    {
+      "path": "tests/fixtures/verifier-report.missing-check.json",
+      "role": "test",
+      "sha256": "107b8f825c0bd728249ecd90658b797224c815ce3874e1b701cd958be2786a6f",
+      "version": "1.0.0"
+    },
+    {
+      "path": "tests/README.md",
+      "role": "test",
+      "sha256": "27955aa73de3c7a6732034f40b341c6798d53201cf3b2a94cc41aa913c2f70b5",
+      "version": "1.0.0"
+    },
+    {
+      "path": "VERSION",
+      "role": "metadata",
+      "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+      "version": "1.0.0"
+    }
+  ]
+}

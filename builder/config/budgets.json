@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "maxPromptChars": 30000,
+  "maxHandoffChars": 8000,
+  "maxCommandOutputSummaryChars": 2000,
+  "maxEvidenceLogBytes": 2000000,
+  "maxStageAttempts": 2,
+  "maxTotalStageAttempts": 12,
+  "defaultCommandTimeoutSec": 600,
+  "maxStageTimeoutSec": 7200,
+  "estimatedCharsPerToken": 4,
+  "notes": [
+    "maxStageAttempts 统计每阶段失败的 gate 次数；达到后进入 blocked，等待人工 unblock。",
+    "maxTotalStageAttempts 统计自上次 init/unblock 后的累计失败 gate 次数。",
+    "实际 token 用量仅由执行者/handoff 提供时记录；否则 metrics 标记 unknown。",
+    "预算快照在 init 时写入 run/plan 并记录哈希；修改须经 replan（尚无 gate 通过时）或包/运行升级。"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "nonce": "<packet.nonce>",
+  "verifier_context_id": "<新的独立上下文 id，不能等于 producer_context_id>",
+  "result": "pass|fail",
+  "verified_at": "2026-01-01T00:00:00.000Z",
+  "checks": [
+    { "id": "contract-coverage", "result": "pass|fail", "evidence": "<看到了什么>" },
+    { "id": "feature-acceptance", "result": "pass|fail", "evidence": "<...>" },
+    { "id": "platform-evidence", "result": "pass|fail", "evidence": "<...>" },
+    { "id": "test-evidence", "result": "pass|fail", "evidence": "<...>" },
+    { "id": "security-privacy", "result": "pass|fail", "evidence": "<...>" },
+    { "id": "accessibility", "result": "pass|fail", "evidence": "<...>" },
+    { "id": "performance", "result": "pass|fail", "evidence": "<...>" },
+    { "id": "docs", "result": "pass|fail", "evidence": "<...>" },
+    { "id": "release-readiness", "result": "pass|fail", "evidence": "<...>" }
+  ],
+  "findings": [
+    { "severity": "P0|P1|P2|info", "title": "<finding>", "detail": "<细节/位置>" }
+  ],
+  "evidence_paths": ["<证据路径>"]
+}

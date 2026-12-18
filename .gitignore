@@ -1,0 +1,19 @@
+# Application build, coverage, performance and test outputs
+life-os/dist/
+life-os/artifacts/
+life-os/coverage/
+life-os/test-results/
+life-os/node_modules/
+
+# Builder run workspaces and local runtime outputs
+builder/life-os-run*/
+builder/runs/
+builder/node_modules/
+
+# Local evidence, release staging and logs
+release-evidence/
+pkg-check/
+pkg-check-evidence/
+*.log
+.DS_Store
+Thumbs.db

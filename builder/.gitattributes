@@ -1,0 +1,24 @@
+# Package manifest hashes are computed over LF bytes; keep the working tree LF on every platform.
+* text=auto eol=lf
+
+# Explicit text types
+*.md text eol=lf
+*.json text eol=lf
+*.mjs text eol=lf
+*.jsonl text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+LICENSE text eol=lf
+VERSION text eol=lf
+
+# Binary artifacts
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.exe binary
+*.apk binary
+*.sha256 text eol=lf

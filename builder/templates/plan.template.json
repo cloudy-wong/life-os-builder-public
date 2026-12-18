@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "packages": [
+    {
+      "id": "core-data-storage",
+      "paths": ["src/core/storage"],
+      "verification": ["core_tests", "full_tests"],
+      "owner": "single-writer: core-data-storage"
+    }
+  ],
+  "integrationOrder": ["core-data-storage"],
+  "notes": "必须覆盖 config/work-packages.json 的全部 17 个工作包；paths 是工作区内的实际相对路径；同组并行包的实际路径不得重叠。"
+}

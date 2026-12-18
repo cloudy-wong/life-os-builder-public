@@ -1,0 +1,17 @@
+{
+  "stage": "<当前阶段 id>",
+  "summary": "不超过几行的阶段结果摘要",
+  "delivered": ["<本阶段实际交付的文件/能力/产物路径>"],
+  "changed_files": ["<实际改动的源码或文档路径>"],
+  "commands_run": ["<验证命令 id 与结果>"],
+  "decisions": ["<本阶段做出的关键决定>"],
+  "open_issues": ["<仍未解决的已知问题；没有就为空数组>"],
+  "next_inputs": ["<下一阶段应读的路径/证据>"],
+  "executor_context_id": "<当前 DSH 上下文 id>",
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "source": "handoff"
+  }
+}

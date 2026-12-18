@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "packages": [
+    {
+      "id": "core-data-storage",
+      "title": "核心数据存储、迁移与备份恢复",
+      "stage": "core",
+      "covers": [],
+      "dependencies": [],
+      "writeScopes": [
+        "core/storage/**"
+      ],
+      "parallelGroup": null,
+      "acceptance": "事务/原子写入、迁移、备份恢复与导出导入测试通过；损坏数据有明确错误与恢复路径。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "core-tui-shell",
+      "title": "TUI 外壳、命令总线与基础界面",
+      "stage": "core",
+      "covers": [],
+      "dependencies": [],
+      "writeScopes": [
+        "core/tui/**"
+      ],
+      "parallelGroup": null,
+      "acceptance": "键盘可启动、导航、调整布局与快捷键；80x24 可运行；tui_smoke 通过。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "feature-tasks",
+      "title": "任务管理",
+      "stage": "features-a",
+      "covers": [
+        "tasks"
+      ],
+      "dependencies": [
+        "core-data-storage",
+        "core-tui-shell"
+      ],
+      "writeScopes": [
+        "features/tasks/**"
+      ],
+      "parallelGroup": null,
+      "acceptance": "任务 CRUD、状态/优先级/到期/标签/子任务/搜索筛选测试与 TUI 证据通过。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "feature-habits",
+      "title": "习惯管理",
+      "stage": "features-a",
+      "covers": [
+        "habits"
+      ],
+      "dependencies": [
+        "core-data-storage",
+        "core-tui-shell"
+      ],
+      "writeScopes": [
+        "features/habits/**"
+      ],
+      "parallelGroup": null,
+      "acceptance": "频率/打卡/连续/历史/跳过测试与 TUI 证据通过。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "feature-planning-daily",
+      "title": "计划规划与日常待办",
+      "stage": "features-a",
+      "covers": [
+        "planning",
+        "daily-todo"
+      ],
+      "dependencies": [
+        "feature-tasks",
+        "feature-habits"
+      ],
+      "writeScopes": [
+        "features/planning/**",
+        "features/daily-todo/**"
+      ],
+      "parallelGroup": null,
+      "acceptance": "目标、日周月计划、时间块、今日视图、改期与结转测试与 TUI 证据通过。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "feature-journal-notes",
+      "title": "日记与随手笔记",
+      "stage": "features-b",
+      "covers": [
+        "journal-notes"
+      ],
+      "dependencies": [
+        "core-data-storage",
+        "core-tui-shell"
+      ],
+      "writeScopes": [
+        "features/journal-notes/**"
+      ],
+      "parallelGroup": null,
+      "acceptance": "笔记 CRUD、自动保存、时间戳、标签、搜索与重启持久化测试通过。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "feature-projects",
+      "title": "项目管理",
+      "stage": "features-b",
+      "covers": [
+        "projects"
+      ],
+      "dependencies": [
+        "feature-tasks",
+        "feature-journal-notes"
+      ],
+      "writeScopes": [
+        "features/projects/**"
+      ],
+      "parallelGroup": null,
+      "acceptance": "项目 CRUD、关联任务/笔记、里程碑/进度与搜索测试通过。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "feature-markdown-render",
+      "title": "Markdown 渲染",
+      "stage": "features-b",
+      "covers": [
+        "markdown"
+      ],
+      "dependencies": [
+        "core-tui-shell"
+      ],
+      "writeScopes": [
+        "features/markdown/**"
+      ],
+      "parallelGroup": null,
+      "acceptance": "语法覆盖与异常输入测试通过；无终端注入；80x24 可读。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "feature-files-folders",
+      "title": "文件与文件夹管理",
+      "stage": "features-c",
+      "covers": [
+        "files",
+        "folders"
+      ],
+      "dependencies": [
+        "core-tui-shell"
+      ],
+      "writeScopes": [
+        "features/files/**",
+        "features/folders/**"
+      ],
+      "parallelGroup": null,
+      "acceptance": "文件/目录树 CRUD、搜索、删除确认、路径安全与只读/写入错误测试通过。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "feature-code-reading",
+      "title": "代码阅读",
+      "stage": "features-c",
+      "covers": [
+        "code-reading"
+      ],
+      "dependencies": [
+        "feature-files-folders",
+        "feature-markdown-render"
+      ],
+      "writeScopes": [
+        "features/code-reading/**"
+      ],
+      "parallelGroup": null,
+      "acceptance": "行号、语法高亮、查找、跳行、编码与大文件处理测试通过；只读无写入。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "feature-project-code-reading",
+      "title": "项目代码阅读",
+      "stage": "features-c",
+      "covers": [
+        "project-code-reading"
+      ],
+      "dependencies": [
+        "feature-code-reading",
+        "feature-files-folders"
+      ],
+      "writeScopes": [
+        "features/project-code-reading/**"
+      ],
+      "parallelGroup": null,
+      "acceptance": "目录树、语言/文件统计、搜索、忽略规则与导航测试通过；坏文件/符号链接安全处理。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "feature-alarms",
+      "title": "闹钟管理",
+      "stage": "features-c",
+      "covers": [
+        "alarms"
+      ],
+      "dependencies": [
+        "core-data-storage",
+        "core-tui-shell"
+      ],
+      "writeScopes": [
+        "features/alarms/**"
+      ],
+      "parallelGroup": null,
+      "acceptance": "闹钟 CRUD、一次性/重复、运行期触发、贪睡与重启恢复测试通过；不可用能力明确提示。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "feature-ux-cross-cutting",
+      "title": "搜索、命令面板、主题、帮助与扩展",
+      "stage": "features-c",
+      "covers": [
+        "search",
+        "command-palette",
+        "themes-config",
+        "help",
+        "extensions"
+      ],
+      "dependencies": [
+        "feature-tasks",
+        "feature-habits",
+        "feature-planning-daily",
+        "feature-journal-notes",
+        "feature-projects",
+        "feature-files-folders",
+        "feature-markdown-render",
+        "feature-code-reading",
+        "feature-project-code-reading",
+        "feature-alarms"
+      ],
+      "writeScopes": [
+        "features/ux-cross-cutting/**"
+      ],
+      "parallelGroup": null,
+      "acceptance": "全局搜索、命令面板、主题/配置、帮助引导与示例扩展测试通过；扩展错误隔离。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "platform-windows",
+      "title": "Windows 入口与打包",
+      "stage": "platforms",
+      "covers": [
+        "windows"
+      ],
+      "dependencies": [
+        "feature-ux-cross-cutting"
+      ],
+      "writeScopes": [
+        "platforms/windows/**"
+      ],
+      "parallelGroup": "platforms",
+      "acceptance": "Windows Terminal/PowerShell 启动、数据目录、80x24 与平台冒烟证据通过。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "platform-arch",
+      "title": "Arch Linux 入口与打包",
+      "stage": "platforms",
+      "covers": [
+        "arch-linux"
+      ],
+      "dependencies": [
+        "feature-ux-cross-cutting"
+      ],
+      "writeScopes": [
+        "platforms/arch/**"
+      ],
+      "parallelGroup": "platforms",
+      "acceptance": "Arch 安装/运行说明、XDG 数据目录与平台冒烟证据通过。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "quality-test-docs",
+      "title": "质量测试矩阵与文档",
+      "stage": "quality",
+      "covers": [],
+      "dependencies": [
+        "platform-windows",
+        "platform-arch"
+      ],
+      "writeScopes": [
+        "test/**",
+        "docs/**",
+        "scripts/**"
+      ],
+      "parallelGroup": null,
+      "acceptance": "覆盖/安全/无障碍/性能/文档检查与命令证据通过；无未关闭 P0/P1。",
+      "budget": {
+        "maxSessions": 1
+      }
+    },
+    {
+      "id": "release-package",
+      "title": "发布产物与交接",
+      "stage": "package",
+      "covers": [],
+      "dependencies": [
+        "quality-test-docs"
+      ],
+      "writeScopes": [
+        "release/**",
+        "dist/**"
+      ],
+      "parallelGroup": null,
+      "acceptance": "两平台版本化产物、校验和、许可证、文档、发布清单与可复现构建证据通过。",
+      "budget": {
+        "maxSessions": 1
+      }
+    }
+  ]
+}

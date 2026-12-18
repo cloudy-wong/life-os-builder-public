@@ -1,0 +1,18 @@
+{
+  "name": "life-os-builder",
+  "version": "1.0.0",
+  "description": "DSH-executable staged orchestration deliverable that produces the cross-platform life-os TUI tool with real gates, token budgets, and independent verification.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "life-os-builder": "checks/lifeos.mjs"
+  },
+  "scripts": {
+    "check": "node checks/verify_delivery.mjs",
+    "test": "node checks/selftest.mjs",
+    "accept": "node checks/acceptance.mjs"
+  },
+  "license": "MIT"
+}

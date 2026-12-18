@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "stages": [
+    {
+      "id": "architecture",
+      "title": "架构、技术选型与验证计划",
+      "module": "modules/10-architecture.md",
+      "goal": "用至少两个真实候选比较选定目标技术栈与架构；写出 ADR、数据/测试/平台计划，并把全部工作包映射到文件、验证命令与集成顺序。",
+      "requiredArtifacts": [
+        "artifacts/architecture.md",
+        "artifacts/decisions.json",
+        "artifacts/verification.json",
+        "artifacts/plan.json"
+      ],
+      "requiredCommands": [],
+      "requireVerificationIds": [
+        "core_tests",
+        "tui_smoke",
+        "feature_a_tests",
+        "feature_b_tests",
+        "feature_c_tests",
+        "platform_windows",
+        "platform_arch",
+        "lint",
+        "full_tests",
+        "e2e",
+        "security_scan",
+        "docs_check",
+        "build_release"
+      ],
+      "special": "architecture",
+      "next": "core"
+    },
+    {
+      "id": "core",
+      "title": "核心存储、领域模型与 TUI 外壳",
+      "module": "modules/20-core.md",
+      "goal": "实现崩溃安全的数据存储、核心领域模型与可运行的 TUI 外壳；完成最小纵切并让 core_tests 与 tui_smoke 真实通过。",
+      "requiredArtifacts": [],
+      "requiredCommands": [
+        "core_tests",
+        "tui_smoke"
+      ],
+      "requireVerificationIds": [],
+      "special": null,
+      "next": "features-a"
+    },
+    {
+      "id": "features-a",
+      "title": "功能族 A：任务、习惯、计划与日常待办",
+      "module": "modules/30-features-a.md",
+      "goal": "按目标契约实现任务、习惯、计划规划、日常待办，并补齐对应集成测试与 TUI 证据。",
+      "requiredArtifacts": [],
+      "requiredCommands": [
+        "feature_a_tests"
+      ],
+      "requireVerificationIds": [],
+      "special": null,
+      "next": "features-b"
+    },
+    {
+      "id": "features-b",
+      "title": "功能族 B：日记笔记、项目与 Markdown",
+      "module": "modules/40-features-b.md",
+      "goal": "实现日记/随手笔记、项目管理与安全 Markdown 渲染，补齐对应集成测试与 TUI 证据。",
+      "requiredArtifacts": [],
+      "requiredCommands": [
+        "feature_b_tests"
+      ],
+      "requireVerificationIds": [],
+      "special": null,
+      "next": "features-c"
+    },
+    {
+      "id": "features-c",
+      "title": "功能族 C：文件/文件夹、代码阅读、闹钟与跨切面",
+      "module": "modules/50-features-c.md",
+      "goal": "实现文件/文件夹管理、代码阅读、项目代码阅读、闹钟，以及搜索、命令面板、主题配置、帮助与扩展点；补齐测试与 TUI 证据。",
+      "requiredArtifacts": [],
+      "requiredCommands": [
+        "feature_c_tests"
+      ],
+      "requireVerificationIds": [],
+      "special": null,
+      "next": "platforms"
+    },
+    {
+      "id": "platforms",
+      "title": "两平台入口与打包",
+      "module": "modules/60-platforms.md",
+      "goal": "为 Windows 与 Arch Linux 实现入口、打包与文档；运行两个平台命令并产出诚实、可核对的平台证据。",
+      "requiredArtifacts": [
+        "artifacts/platform-evidence.json"
+      ],
+      "requiredCommands": [
+        "platform_windows",
+        "platform_arch"
+      ],
+      "requireVerificationIds": [],
+      "special": "platforms",
+      "next": "quality"
+    },
+    {
+      "id": "quality",
+      "title": "质量、测试矩阵、安全、性能与文档",
+      "module": "modules/70-quality.md",
+      "goal": "完成生产级测试矩阵、覆盖报告、安全与无障碍检查、性能基准、用户/开发者/平台文档，并让质量命令真实通过。",
+      "requiredArtifacts": [
+        "artifacts/quality-report.json"
+      ],
+      "requiredCommands": [
+        "lint",
+        "full_tests",
+        "e2e",
+        "security_scan",
+        "docs_check"
+      ],
+      "requireVerificationIds": [],
+      "special": "quality",
+      "next": "verify"
+    },
+    {
+      "id": "verify",
+      "title": "新上下文独立验证",
+      "module": "modules/80-verify.md",
+      "goal": "生成验证包，交给全新上下文的 verifier 复核契约、产物与证据并运行独立检查；记录报告后由 verify gate 再跑目标检查。",
+      "requiredArtifacts": [
+        "verifier/packet.json",
+        "verifier/report.json"
+      ],
+      "requiredCommands": [
+        "core_tests",
+        "tui_smoke",
+        "feature_a_tests",
+        "feature_b_tests",
+        "feature_c_tests",
+        "platform_windows",
+        "platform_arch",
+        "lint",
+        "full_tests",
+        "e2e",
+        "security_scan",
+        "docs_check",
+        "build_release"
+      ],
+      "requireVerificationIds": [],
+      "special": "verify",
+      "next": "package"
+    },
+    {
+      "id": "package",
+      "title": "发布打包与交接",
+      "module": "modules/90-package.md",
+      "goal": "生成两平台版本化产物、校验和、许可证、文档、发布清单；运行 build_release 与 full_tests，完成可回滚交付。",
+      "requiredArtifacts": [
+        "artifacts/release-manifest.json",
+        "artifacts/quality-report.json",
+        "artifacts/platform-evidence.json",
+        "verifier/packet.json",
+        "verifier/report.json"
+      ],
+      "requiredCommands": [
+        "core_tests",
+        "tui_smoke",
+        "feature_a_tests",
+        "feature_b_tests",
+        "feature_c_tests",
+        "platform_windows",
+        "platform_arch",
+        "lint",
+        "full_tests",
+        "e2e",
+        "security_scan",
+        "docs_check",
+        "build_release"
+      ],
+      "requireVerificationIds": [],
+      "special": "release",
+      "next": "done"
+    }
+  ]
+}

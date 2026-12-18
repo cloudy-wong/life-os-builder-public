@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "nonce": "<runtime-nonce>",
+  "verifier_context_id": "fixture-verifier-context",
+  "result": "pass",
+  "verified_at": "2026-01-01T00:00:00.000Z",
+  "checks": [
+    {
+      "id": "contract-coverage",
+      "result": "pass",
+      "evidence": "fixture"
+    },
+    {
+      "id": "feature-acceptance",
+      "result": "pass",
+      "evidence": "fixture"
+    },
+    {
+      "id": "platform-evidence",
+      "result": "pass",
+      "evidence": "fixture"
+    },
+    {
+      "id": "test-evidence",
+      "result": "pass",
+      "evidence": "fixture"
+    },
+    {
+      "id": "accessibility",
+      "result": "pass",
+      "evidence": "fixture"
+    },
+    {
+      "id": "performance",
+      "result": "pass",
+      "evidence": "fixture"
+    },
+    {
+      "id": "docs",
+      "result": "pass",
+      "evidence": "fixture"
+    },
+    {
+      "id": "release-readiness",
+      "result": "pass",
+      "evidence": "fixture"
+    }
+  ],
+  "findings": [],
+  "evidence_paths": [
+    "verifier/packet.json"
+  ]
+}

@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "name": "life-os",
+  "version": "1.0.0",
+  "summary": "面向 Windows 与 Arch Linux 两平台的本地优先 TUI 个人工作生活管理系统。由 life-os-builder 编排生成；本文件是生成目标，不是 life-os 实现。",
+  "scope": {
+    "in_scope": [
+      "两平台（Windows 10/11 x64、Arch Linux x86_64）的 TUI 入口与交付说明",
+      "任务、习惯、计划规划、日常待办、日记/随手笔记、项目、文件与文件夹管理、Markdown 渲染、代码阅读、项目代码阅读、闹钟管理",
+      "命令面板、全局搜索、主题/配置、帮助与引导、快捷键说明",
+      "本地优先数据持久化、迁移、备份/导出/导入、崩溃安全与隐私保护",
+      "单元、集成、PTY/TUI、平台冒烟、迁移、安全、无障碍、性能测试证据",
+      "可扩展的命令注册与数据迁移机制，以及通过测试的示例扩展"
+    ],
+    "non_goals": [
+      "云端账号、实时多端同步、多人协作、公网托管",
+      "Android/Termux 与 Web 浏览器入口（不在当前目标范围）",
+      "应用关闭后的后台守护闹钟（运行期触发与持久化是承诺）",
+      "任何默认遥测或远程上报",
+      "由 life-os-builder 预先提供 life-os 源码或二进制"
+    ]
+  },
+  "platforms": [
+    {
+      "id": "windows",
+      "name": "Windows 10/11 x64",
+      "verification_command": "platform_windows",
+      "runtime": "在 Windows Terminal 或 PowerShell 中直接运行；提供启动脚本或打包可执行文件；不依赖 WSL、管理员权限或未说明的系统组件。",
+      "packaging": "构建/安装说明、可复现启动入口与卸载/升级说明；若使用运行时，写清版本要求。",
+      "data": "数据目录遵循 Windows 约定（如 %APPDATA% 或 %LOCALAPPDATA%），支持导出/备份。",
+      "acceptance": [
+        "启动进入 TUI 并完成首个关键流程",
+        "最小 80x24 窗口可用且键盘可达",
+        "重启后数据与设置保持",
+        "平台冒烟命令退出码 0 并留存日志"
+      ]
+    },
+    {
+      "id": "arch-linux",
+      "name": "Arch Linux x86_64",
+      "verification_command": "platform_arch",
+      "runtime": "在标准 Arch 终端运行；提供 AUR/PKGBUILD 或可复现安装脚本与运行时说明；运行不要求 root。",
+      "packaging": "安装/升级/卸载说明与可复现构建；避免隐式依赖未声明的系统包。",
+      "data": "遵循 XDG（XDG_DATA_HOME/XDG_CONFIG_HOME/XDG_STATE_HOME）并支持导出/备份。",
+      "acceptance": [
+        "在干净 Arch 用户环境安装并启动",
+        "离线本地数据读写与重启保持",
+        "TUI 关键流程可用",
+        "平台冒烟命令退出码 0 并留存日志"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "tasks",
+      "name": "任务管理",
+      "work_package": "feature-tasks",
+      "verification": [
+        "feature_a_tests"
+      ],
+      "capabilities": [
+        "创建、编辑、完成/恢复、删除（含确认/回收策略）",
+        "状态、优先级、到期时间、标签、备注、子任务",
+        "按状态/优先级/到期/标签筛选与排序",
+        "任务搜索与持久化；空/校验错误提示"
+      ],
+      "acceptance": [
+        "增删改查与重启持久化测试通过",
+        "筛选/排序/搜索对种子数据正确",
+        "子任务与备注可展示",
+        "TUI 关键操作有可复现冒烟证据"
+      ]
+    },
+    {
+      "id": "habits",
+      "name": "习惯管理",
+      "work_package": "feature-habits",
+      "verification": [
+        "feature_a_tests"
+      ],
+      "capabilities": [
+        "定义习惯与频率",
+        "每日打卡、跳过/例外及原因",
+        "连续记录、历史视图与统计",
+        "持久化与撤销最近打卡"
+      ],
+      "acceptance": [
+        "频率/打卡/连续/历史测试覆盖边界（跨日、漏打、跳过）",
+        "重启后记录保持",
+        "TUI 可完成打卡与查看历史"
+      ]
+    },
+    {
+      "id": "planning",
+      "name": "计划规划",
+      "work_package": "feature-planning-daily",
+      "verification": [
+        "feature_a_tests"
+      ],
+      "capabilities": [
+        "短期/长期目标",
+        "日/周/月计划视图",
+        "时间块与任务关联",
+        "计划完成状态与结转"
+      ],
+      "acceptance": [
+        "目标与计划可增删改查并持久化",
+        "时间块与任务关联正确",
+        "日/周/月切换可用",
+        "计划与任务状态一致"
+      ]
+    },
+    {
+      "id": "daily-todo",
+      "name": "日常待办",
+      "work_package": "feature-planning-daily",
+      "verification": [
+        "feature_a_tests"
+      ],
+      "capabilities": [
+        "今日视图聚合任务/计划",
+        "完成、改期、结转未完成项",
+        "快速添加与删除确认"
+      ],
+      "acceptance": [
+        "今日视图正确聚合来源数据",
+        "改期/结转不丢数据",
+        "时钟/日期边界测试通过"
+      ]
+    },
+    {
+      "id": "journal-notes",
+      "name": "日记与随手笔记",
+      "work_package": "feature-journal-notes",
+      "verification": [
+        "feature_b_tests"
+      ],
+      "capabilities": [
+        "日记与随手笔记的创建、编辑、删除",
+        "Markdown 正文、时间戳、标签、搜索",
+        "自动保存与恢复",
+        "按日期/标签浏览"
+      ],
+      "acceptance": [
+        "笔记 CRUD、自动保存、重启持久化通过",
+        "搜索与标签正确",
+        "Markdown 内容由渲染器安全显示"
+      ]
+    },
+    {
+      "id": "projects",
+      "name": "项目管理",
+      "work_package": "feature-projects",
+      "verification": [
+        "feature_b_tests"
+      ],
+      "capabilities": [
+        "项目元数据与状态",
+        "关联任务、笔记与文件入口",
+        "里程碑与进度汇总",
+        "项目搜索/筛选"
+      ],
+      "acceptance": [
+        "项目 CRUD、关联与进度测试通过",
+        "删除项目不静默破坏关联数据",
+        "TUI 可查看项目总览与详情"
+      ]
+    },
+    {
+      "id": "files",
+      "name": "文件管理",
+      "work_package": "feature-files-folders",
+      "verification": [
+        "feature_c_tests"
+      ],
+      "capabilities": [
+        "浏览、打开/预览、新建、重命名、移动、删除确认/回收",
+        "类型与大小识别、搜索",
+        "读写错误与权限提示"
+      ],
+      "acceptance": [
+        "文件操作与错误路径测试通过",
+        "删除需确认/可恢复策略",
+        "路径遍历与越权访问被拒",
+        "TUI 可预览常见文本文件"
+      ]
+    },
+    {
+      "id": "folders",
+      "name": "文件夹管理",
+      "work_package": "feature-files-folders",
+      "verification": [
+        "feature_c_tests"
+      ],
+      "capabilities": [
+        "目录树浏览",
+        "新建/重命名/移动/安全删除",
+        "空目录与冲突处理",
+        "搜索/过滤"
+      ],
+      "acceptance": [
+        "目录树与递归操作测试通过",
+        "符号链接/路径逃逸被适当地处理",
+        "删除仅影响目标范围"
+      ]
+    },
+    {
+      "id": "markdown",
+      "name": "Markdown 渲染",
+      "work_package": "feature-markdown-render",
+      "verification": [
+        "feature_b_tests",
+        "e2e"
+      ],
+      "capabilities": [
+        "标题、列表、强调、引用、代码块/语法高亮、表格、链接",
+        "终端尺寸适配与滚动",
+        "恶意/异常标记不执行代码、不破坏终端"
+      ],
+      "acceptance": [
+        "渲染快照/用例覆盖各类语法与异常输入",
+        "无 ANSI/HTML 注入",
+        "在 80x24 下可读"
+      ]
+    },
+    {
+      "id": "code-reading",
+      "name": "代码阅读",
+      "work_package": "feature-code-reading",
+      "verification": [
+        "feature_c_tests"
+      ],
+      "capabilities": [
+        "只读打开代码文件、行号、语法高亮",
+        "滚动、查找、跳行、编码检测/回退",
+        "大文件处理与错误提示"
+      ],
+      "acceptance": [
+        "多种语言高亮与查找测试",
+        "只读模式无写入副作用",
+        "二进制/超大文件安全拒绝或降级"
+      ]
+    },
+    {
+      "id": "project-code-reading",
+      "name": "项目代码阅读",
+      "work_package": "feature-project-code-reading",
+      "verification": [
+        "feature_c_tests"
+      ],
+      "capabilities": [
+        "打开目录、项目文件树",
+        "语言/文件统计、搜索、忽略规则",
+        "符号/大纲或等价导航能力",
+        "只读浏览"
+      ],
+      "acceptance": [
+        "目录扫描与忽略规则测试",
+        "搜索与导航可用",
+        "不因符号链接/坏文件崩溃"
+      ]
+    },
+    {
+      "id": "alarms",
+      "name": "闹钟管理",
+      "work_package": "feature-alarms",
+      "verification": [
+        "feature_c_tests"
+      ],
+      "capabilities": [
+        "新建、编辑、删除",
+        "一次性与重复规则",
+        "持久化、运行期触发、稍后提醒/贪睡",
+        "平台允许时系统通知；重启恢复"
+      ],
+      "acceptance": [
+        "时间/重复规则边界测试",
+        "应用运行时触发与重启恢复测试",
+        "不可用时明确提示，不静默失败"
+      ]
+    },
+    {
+      "id": "search",
+      "name": "全局搜索",
+      "work_package": "feature-ux-cross-cutting",
+      "verification": [
+        "feature_c_tests",
+        "e2e"
+      ],
+      "capabilities": [
+        "跨任务/习惯/笔记/项目/文件等的搜索入口",
+        "过滤、结果高亮、跳转",
+        "空查询/错误处理"
+      ],
+      "acceptance": [
+        "跨实体搜索结果正确",
+        "1 万条数据搜索性能达标",
+        "TUI 可跳转到结果"
+      ]
+    },
+    {
+      "id": "command-palette",
+      "name": "命令面板",
+      "work_package": "feature-ux-cross-cutting",
+      "verification": [
+        "e2e"
+      ],
+      "capabilities": [
+        "统一命令入口、搜索命令、快捷键说明",
+        "键盘导航与取消",
+        "扩展命令注册"
+      ],
+      "acceptance": [
+        "关键功能可从命令面板到达",
+        "键盘可完成打开/筛选/执行/取消"
+      ]
+    },
+    {
+      "id": "themes-config",
+      "name": "主题与配置",
+      "work_package": "feature-ux-cross-cutting",
+      "verification": [
+        "e2e"
+      ],
+      "capabilities": [
+        "主题（至少高对比/默认）与配置读写",
+        "配置校验与恢复默认",
+        "不把颜色作为唯一信息载体"
+      ],
+      "acceptance": [
+        "配置持久化与非法值处理测试",
+        "高对比主题可读性检查",
+        "配置错误有提示"
+      ]
+    },
+    {
+      "id": "help",
+      "name": "帮助与引导",
+      "work_package": "feature-ux-cross-cutting",
+      "verification": [
+        "e2e"
+      ],
+      "capabilities": [
+        "首次引导、快捷键与功能帮助",
+        "错误恢复提示",
+        "版本/关于信息"
+      ],
+      "acceptance": [
+        "关键界面可打开帮助",
+        "快捷键与实现一致",
+        "新用户能按引导完成首个任务"
+      ]
+    },
+    {
+      "id": "extensions",
+      "name": "扩展机制",
+      "work_package": "feature-ux-cross-cutting",
+      "verification": [
+        "feature_c_tests"
+      ],
+      "capabilities": [
+        "命令注册扩展点",
+        "数据迁移扩展点或等效机制",
+        "示例扩展、加载与禁用",
+        "扩展错误隔离"
+      ],
+      "acceptance": [
+        "示例扩展在测试中加载并生效",
+        "恶意/异常扩展不影响核心启动",
+        "扩展 API 文档完整"
+      ]
+    }
+  ],
+  "cross_cutting": [
+    {
+      "id": "data-safety",
+      "name": "数据安全与持久化",
+      "requirements": [
+        "本地优先、事务或原子写入、崩溃安全",
+        "schema 版本与迁移/回滚",
+        "备份/恢复、JSON/Markdown 导出导入",
+        "删除确认/回收策略、路径安全"
+      ],
+      "acceptance": [
+        "断电/崩溃模拟与迁移测试",
+        "备份恢复不丢数据",
+        "损坏数据有明确错误与恢复路径"
+      ]
+    },
+    {
+      "id": "security",
+      "name": "安全与隐私",
+      "requirements": [
+        "无默认遥测/外传",
+        "路径遍历、符号链接逃逸、Markdown/ANSI 注入防护",
+        "日志不泄漏密钥/个人敏感数据"
+      ],
+      "acceptance": [
+        "安全用例全部通过",
+        "秘密扫描与脱敏测试"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "name": "可用性与无障碍",
+      "requirements": [
+        "键盘完成全部关键操作",
+        "最低 80x24 且可 resize",
+        "颜色不是唯一信息载体",
+        "中文优先、清晰错误与恢复"
+      ],
+      "acceptance": [
+        "80x24 PTY 测试",
+        "键盘流程端到端",
+        "高对比主题/非颜色提示检查"
+      ]
+    },
+    {
+      "id": "performance",
+      "name": "性能",
+      "requirements": [
+        "桌面启动 ≤3s",
+        "1 万条任务下交互 ≤200ms",
+        "搜索 ≤1s",
+        "记录参考硬件与环境"
+      ],
+      "acceptance": [
+        "基准脚本与结果报告",
+        "超过阈值时失败或明确告警"
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "测试策略",
+      "requirements": [
+        "单元、集成、PTY/TUI 端到端、迁移/备份、安全、无障碍、性能、两平台冒烟",
+        "测试命令在 verification.json 中声明",
+        "命令不得恒真或只做存在性检查"
+      ],
+      "acceptance": [
+        "全部测试命令退出码 0",
+        "测试日志与证据留存",
+        "verifier 抽查测试语义"
+      ]
+    },
+    {
+      "id": "documentation",
+      "name": "文档",
+      "requirements": [
+        "各平台安装/运行",
+        "用户指南与快捷键",
+        "备份/恢复/故障排查",
+        "架构与开发者指南",
+        "变更记录"
+      ],
+      "acceptance": [
+        "文档完整、链接与命令有效",
+        "从干净环境可照做",
+        "限制与已知问题明确"
+      ]
+    },
+    {
+      "id": "release",
+      "name": "发布",
+      "requirements": [
+        "两平台版本化产物",
+        "校验和、许可证、发布清单",
+        "可复现构建脚本",
+        "版本与变更记录"
+      ],
+      "acceptance": [
+        "两平台产物齐全并带校验和",
+        "release manifest 可验证",
+        "缺少任一平台/文档/校验和时失败"
+      ]
+    }
+  ],
+  "quality_thresholds": {
+    "desktop_startup_ms": 3000,
+    "task_interaction_ms_at_10000_tasks": 200,
+    "search_ms_at_10000_tasks": 1000,
+    "core_line_coverage_percent": 70,
+    "min_terminal": "80x24",
+    "max_open_p0_p1_defects": 0
+  },
+  "test_command_ids": [
+    "core_tests",
+    "tui_smoke",
+    "feature_a_tests",
+    "feature_b_tests",
+    "feature_c_tests",
+    "platform_windows",
+    "platform_arch",
+    "lint",
+    "full_tests",
+    "e2e",
+    "security_scan",
+    "docs_check",
+    "build_release"
+  ],
+  "verification_policy": "每个平台都必须有平台冒烟证据；当前主机无法验证的平台必须标记未验证并使最终状态 blocked，不得用其他平台替代。",
+  "extension_points": [
+    "命令注册",
+    "数据迁移"
+  ],
+  "non_goals_ref": "scope.non_goals"
+}

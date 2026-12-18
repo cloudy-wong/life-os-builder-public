@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "commands": {
+    "core_tests": {
+      "argv": [
+        "<executable>",
+        "<args>"
+      ],
+      "cwd": ".",
+      "timeoutSec": 600,
+      "expectExitCode": 0,
+      "description": "核心存储/领域模型/迁移测试",
+      "acceptance": [
+        "core-data-storage",
+        "REQ:目标测试矩阵"
+      ]
+    },
+    "tui_smoke": {
+      "argv": [
+        "<executable>",
+        "<args>"
+      ],
+      "cwd": ".",
+      "timeoutSec": 600,
+      "expectExitCode": 0,
+      "description": "TUI 启动、导航与 80x24 冒烟",
+      "acceptance": [
+        "core-tui-shell"
+      ]
+    },
+    "feature_a_tests": {
+      "argv": [
+        "<executable>",
+        "<args>"
+      ],
+      "cwd": ".",
+      "timeoutSec": 600,
+      "expectExitCode": 0,
+      "description": "任务/习惯/计划/日常待办集成与 TUI 测试",
+      "acceptance": [
+        "feature-tasks",
+        "feature-habits",
+        "feature-planning-daily"
+      ]
+    },
+    "feature_b_tests": {
+      "argv": [
+        "<executable>",
+        "<args>"
+      ],
+      "cwd": ".",
+      "timeoutSec": 600,
+      "expectExitCode": 0,
+      "description": "日记/项目/Markdown 集成与 TUI 测试",
+      "acceptance": [
+        "feature-journal-notes",
+        "feature-projects",
+        "feature-markdown-render"
+      ]
+    },
+    "feature_c_tests": {
+      "argv": [
+        "<executable>",
+        "<args>"
+      ],
+      "cwd": ".",
+      "timeoutSec": 600,
+      "expectExitCode": 0,
+      "description": "文件/代码阅读/闹钟/跨切面测试",
+      "acceptance": [
+        "feature-files-folders",
+        "feature-code-reading",
+        "feature-project-code-reading",
+        "feature-alarms",
+        "feature-ux-cross-cutting"
+      ]
+    },
+    "platform_windows": {
+      "argv": [
+        "<executable>",
+        "<args>"
+      ],
+      "cwd": ".",
+      "timeoutSec": 900,
+      "expectExitCode": 0,
+      "description": "Windows 平台构建与冒烟（不可验证必须失败并记录）",
+      "acceptance": [
+        "platform:windows"
+      ]
+    },
+    "platform_arch": {
+      "argv": [
+        "<executable>",
+        "<args>"
+      ],
+      "cwd": ".",
+      "timeoutSec": 900,
+      "expectExitCode": 0,
+      "description": "Arch Linux 平台构建与冒烟",
+      "acceptance": [
+        "platform:arch-linux"
+      ]
+    },
+    "lint": {
+      "argv": [
+        "<executable>",
+        "<args>"
+      ],
+      "cwd": ".",
+      "timeoutSec": 600,
+      "expectExitCode": 0,
+      "description": "静态检查/格式检查",
+      "acceptance": [
+        "quality"
+      ]
+    },
+    "full_tests": {
+      "argv": [
+        "<executable>",
+        "<args>"
+      ],
+      "cwd": ".",
+      "timeoutSec": 1800,
+      "expectExitCode": 0,
+      "description": "完整单元/集成/回归测试",
+      "acceptance": [
+        "quality",
+        "target-test-matrix"
+      ]
+    },
+    "e2e": {
+      "argv": [
+        "<executable>",
+        "<args>"
+      ],
+      "cwd": ".",
+      "timeoutSec": 1200,
+      "expectExitCode": 0,
+      "description": "PTY/TUI 端到端关键流程",
+      "acceptance": [
+        "target-e2e"
+      ]
+    },
+    "security_scan": {
+      "argv": [
+        "<executable>",
+        "<args>"
+      ],
+      "cwd": ".",
+      "timeoutSec": 900,
+      "expectExitCode": 0,
+      "description": "路径/注入/访问控制/密钥扫描",
+      "acceptance": [
+        "security-privacy"
+      ]
+    },
+    "docs_check": {
+      "argv": [
+        "<executable>",
+        "<args>"
+      ],
+      "cwd": ".",
+      "timeoutSec": 600,
+      "expectExitCode": 0,
+      "description": "文档完整性与命令/链接校验",
+      "acceptance": [
+        "documentation"
+      ]
+    },
+    "build_release": {
+      "argv": [
+        "<executable>",
+        "<args>"
+      ],
+      "cwd": ".",
+      "timeoutSec": 1800,
+      "expectExitCode": 0,
+      "description": "两平台版本化产物、校验和与发布清单构建",
+      "acceptance": [
+        "release"
+      ]
+    }
+  }
+}

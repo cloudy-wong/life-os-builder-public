@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "decision": "<选择理由，必须解释为何满足两平台 TUI 与生产级要求>",
+  "candidates": [
+    {
+      "id": "candidate-a",
+      "title": "<候选 A>",
+      "summary": "<技术与架构摘要>",
+      "tradeoffs": "<优点/缺点>"
+    },
+    {
+      "id": "candidate-b",
+      "title": "<候选 B>",
+      "summary": "<技术上不同的第二条路线>",
+      "tradeoffs": "<优点/缺点>"
+    }
+  ],
+  "chosen": {
+    "stack": "<最终技术栈>",
+    "runtime": "<运行时/版本要求>",
+    "tui": "<TUI 框架/实现方式>",
+    "storage": "<本地存储>"
+  },
+  "platformStrategy": {
+    "windows": "<入口与打包>",
+    "arch-linux": "<入口与打包>"
+  },
+  "dataModel": {
+    "entities": [
+      "<实体列表>"
+    ],
+    "storage": "<存储方案>",
+    "migration": "<迁移/备份策略>",
+    "export": "<导出/导入格式>"
+  },
+  "testing": {
+    "layers": [
+      "unit",
+      "integration",
+      "tui",
+      "platform",
+      "security",
+      "performance",
+      "accessibility"
+    ],
+    "commands": "见 artifacts/verification.json"
+  },
+  "risks": [
+    {
+      "risk": "<风险>",
+      "mitigation": "<缓解>"
+    }
+  ]
+}

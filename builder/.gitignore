@@ -1,0 +1,38 @@
+# 运行数据与构建产物（本地生成，可能包含本机路径、脱敏日志与未验证代码）
+/life-os-run/
+/runs/
+/dist/
+/.cache/
+/.dsh/
+node_modules/
+
+# 发布压缩包（由 scripts/build-release.mjs 生成到 dist/）
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# 本地环境与密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 日志与临时文件
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+*.part
+
+# 操作系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.code-workspace

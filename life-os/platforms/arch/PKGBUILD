@@ -1,0 +1,36 @@
+# Maintainer: life-os project
+# Arch Linux package recipe. Build locally from this directory after placing the source archive
+# life-os-arch-$pkgver.tar.gz (top-level directory life-os-$pkgver/) from dist/ next to this PKGBUILD:
+#   makepkg -ci          # builds life-os-<ver>-1-any.pkg.tar.zst and installs it (asks for sudo only for pacman -U)
+# Runtime does not require root: the installed /usr/bin/life-os wrapper runs as the invoking user.
+# For AUR publishing, replace the SKIP checksum with the archive's real sha256 (updpkgsums).
+pkgname=life-os
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Local-first personal life operating system with an offline terminal interface"
+arch=('any')
+url="https://life-os.local"
+license=('MIT')
+depends=('nodejs>=20')
+optdepends=()
+options=('!strip')
+source=("life-os-arch-$pkgver.tar.gz")
+noextract=()
+sha256sums=('SKIP')
+
+package() {
+  local src="$srcdir/life-os-$pkgver"
+  local appdir="$pkgdir/opt/life-os"
+  install -dm755 "$appdir" "$pkgdir/usr/bin" "$pkgdir/usr/share/licenses/$pkgname"
+  local d
+  for d in bin core features services extensions platforms scripts docs test; do
+    if [ -d "$src/$d" ]; then cp -a "$src/$d" "$appdir/"; fi
+  done
+  local f
+  for f in package.json README.md LICENSE CHANGELOG.md; do
+    if [ -f "$src/$f" ]; then cp -a "$src/$f" "$appdir/"; fi
+  done
+  install -m644 "$src/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  printf '%s\n' '#!/bin/sh' 'exec node /opt/life-os/bin/life-os.mjs "$@"' > "$pkgdir/usr/bin/life-os"
+  chmod 755 "$pkgdir/usr/bin/life-os"
+}

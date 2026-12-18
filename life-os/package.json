@@ -1,0 +1,41 @@
+{
+  "name": "life-os",
+  "version": "1.0.0",
+  "description": "本地优先的 TUI 个人生活与工作管理系统（Windows 10/11 与 Arch Linux；无 Web 入口）",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "bin": {
+    "life-os": "bin/life-os.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node bin/life-os.mjs",
+    "test": "node scripts/full-tests.mjs",
+    "test:core": "node --test test/core/*.test.mjs",
+    "smoke:tui": "node scripts/tui-smoke.mjs",
+    "lint": "node scripts/lint.mjs",
+    "release": "node scripts/build-release.mjs"
+  },
+  "files": [
+    "bin",
+    "core",
+    "features",
+    "platforms",
+    "docs",
+    "scripts",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "life-os",
+    "tui",
+    "local-first",
+    "tasks",
+    "habits",
+    "journal"
+  ]
+}

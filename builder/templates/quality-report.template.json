@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "tests": {
+    "unit": true,
+    "integration": true,
+    "tui": true,
+    "migration_backup": true,
+    "platforms": true
+  },
+  "coverage": {
+    "core_line_percent": 70,
+    "exception": null
+  },
+  "security": {
+    "status": "passed"
+  },
+  "accessibility": {
+    "status": "passed",
+    "min_terminal": "80x24",
+    "keyboard_only": true,
+    "color_not_only": true
+  },
+  "performance": {
+    "desktop_startup_ms": 3000,
+    "interaction_ms_at_10000": 200,
+    "search_ms_at_10000": 1000
+  },
+  "docs": [
+    "docs/user-guide.md",
+    "docs/platforms.md",
+    "docs/architecture.md",
+    "docs/developer-guide.md",
+    "CHANGELOG.md"
+  ],
+  "open_defects": {
+    "p0": 0,
+    "p1": 0
+  },
+  "work_packages_completed": [
+    "core-data-storage",
+    "core-tui-shell",
+    "feature-tasks",
+    "feature-habits",
+    "feature-planning-daily",
+    "feature-journal-notes",
+    "feature-projects",
+    "feature-markdown-render",
+    "feature-files-folders",
+    "feature-code-reading",
+    "feature-project-code-reading",
+    "feature-alarms",
+    "feature-ux-cross-cutting",
+    "platform-windows",
+    "platform-arch",
+    "quality-test-docs",
+    "release-package"
+  ]
+}

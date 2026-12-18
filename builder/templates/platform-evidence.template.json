@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "platforms": {
+    "windows": {
+      "status": "passed",
+      "command": "platform_windows",
+      "evidence": [
+        "evidence/..."
+      ]
+    },
+    "arch-linux": {
+      "status": "passed",
+      "command": "platform_arch",
+      "evidence": [
+        "evidence/..."
+      ]
+    }
+  }
+}

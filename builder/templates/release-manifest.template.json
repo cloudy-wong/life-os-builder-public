@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "name": "life-os",
+  "version": "1.0.0",
+  "platforms": {
+    "windows": {
+      "status": "passed",
+      "artifact": "dist/life-os-windows-1.0.0.zip",
+      "sha256": "<sha256>",
+      "verification": "platform_windows"
+    },
+    "arch-linux": {
+      "status": "passed",
+      "artifact": "dist/life-os-arch-1.0.0.tar.gz",
+      "sha256": "<sha256>",
+      "verification": "platform_arch"
+    }
+  },
+  "docs": [
+    "README.md",
+    "docs/user-guide.md",
+    "docs/platforms.md",
+    "docs/architecture.md",
+    "docs/developer-guide.md"
+  ],
+  "license": "LICENSE",
+  "changelog": "CHANGELOG.md"
+}
