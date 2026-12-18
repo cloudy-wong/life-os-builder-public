@@ -1,0 +1,38 @@
+name: Publish GitHub Packages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish-npm:
+    name: Publish npm packages to GitHub Packages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js and GitHub npm registry
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: https://npm.pkg.github.com
+          scope: '@cloudy-wong'
+
+      - name: Prepare scoped package copies
+        run: node .github/scripts/prepare-packages.mjs "$RUNNER_TEMP/npm-packages"
+
+      - name: Publish @cloudy-wong/life-os
+        working-directory: ${{ runner.temp }}/npm-packages/life-os
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: npm publish --access public --ignore-scripts
+
+      - name: Publish @cloudy-wong/life-os-builder
+        working-directory: ${{ runner.temp }}/npm-packages/builder
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: npm publish --access public --ignore-scripts
