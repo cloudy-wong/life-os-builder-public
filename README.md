@@ -111,6 +111,22 @@ sh life-os-1.0.0/platforms/arch/install.sh
 
 安装脚本会在 `~/.local/bin/life-os` 生成启动器；如果这个目录不在 `PATH` 中，需要自行加入。包内也带有 `platforms/arch/PKGBUILD`，但当前版本没有在真实 Arch 上执行过 `makepkg`，详见 [Arch Linux 使用说明](life-os/platforms/arch/README.md)。
 
+### 📦 从 GitHub Packages 安装（npm）
+
+应用和编排器都已发布在本仓库的 GitHub Packages：[@cloudy-wong/life-os](https://github.com/cloudy-wong/life-os-builder-public/pkgs/npm/life-os) 与 [@cloudy-wong/life-os-builder](https://github.com/cloudy-wong/life-os-builder-public/pkgs/npm/life-os-builder)。
+
+GitHub Packages 的 npm 源即使对公开包也要求认证。请先准备带有 `read:packages` 权限的 GitHub PAT，再登录并安装：
+
+```bash
+npm login --registry=https://npm.pkg.github.com
+npm install -g @cloudy-wong/life-os --registry=https://npm.pkg.github.com
+npm install -g @cloudy-wong/life-os-builder --registry=https://npm.pkg.github.com
+life-os doctor
+life-os-builder --help
+```
+
+安装后直接用 `life-os` 启动；`life-os-builder` 是完整编排器的轻量启动入口，经校验的编排器原样保存在包内的 `builder/` 目录。`npm login` 会依次询问用户名、密码和邮箱，其中密码填 PAT。没有 GitHub 账号或不想额外登录时，直接用上面的离线发布包或源码即可。
+
 ### ⌨️ 直接从源码运行
 
 不需要 `npm install`，克隆后即可启动：
